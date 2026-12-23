@@ -30,6 +30,7 @@ Status legend:
 | Transfer | `GET /v1/transfers/{transferId}` | Implemented | get |
 | Transfer | `GET /v1/transfers` | Implemented | list with filters |
 | Transfer | `PUT /v1/transfers/{transferId}/cancel` | Implemented | cancel |
+| Transfer | `GET /v1/delivery-estimates/{transferId}` | Implemented | expected arrival time |
 | Transfer | `POST /v1/transfer-requirements` | Implemented | requirements |
 | Payment | `POST /v3/profiles/{profileId}/transfers/{transferId}/payments` | Implemented | fund transfer |
 | Webhook | `POST /v3/applications/{clientKey}/subscriptions` | Implemented | create app subscription |

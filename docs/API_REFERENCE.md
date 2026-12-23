@@ -36,6 +36,7 @@ Auth labels in this file:
 | `transfer()->get()` | `GET` | `/v1/transfers/{transferId}` | token/oauth2 | - | `Transfer` |
 | `transfer()->list()` | `GET` | `/v1/transfers` | token/oauth2 | `ListTransfersRequest` | `TransferCollection` |
 | `transfer()->cancel()` | `PUT` | `/v1/transfers/{transferId}/cancel` | token/oauth2 | - | `Transfer` |
+| `transfer()->deliveryEstimate()` | `GET` | `/v1/delivery-estimates/{transferId}` | token/oauth2 | optional `timezone` | `TransferDeliveryEstimate` |
 | `transfer()->requirements()` | `POST` | `/v1/transfer-requirements` | token/oauth2 | `TransferRequirementsRequest` | `TransferRequirements` |
 
 ## Payment / Funding

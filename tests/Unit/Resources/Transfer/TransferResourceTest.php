@@ -143,4 +143,30 @@ final class TransferResourceTest extends TestCase
         self::assertSame('PUT', $transport->lastRequest()->getMethod());
         self::assertSame('/v1/transfers/3002/cancel', $transport->lastRequest()->getUri()->getPath());
     }
+
+    public function test_fetches_delivery_estimate(): void
+    {
+        $transport = new FakeTransport([Psr7Factory::response(200, '{"estimatedDeliveryDate":"2026-12-23T07:22:42.000+0000","formattedEstimatedDeliveryDate":"in seconds"}')]);
+        $client = TestClientFactory::make($transport);
+
+        $estimate = $client->transfer()->deliveryEstimate(3002);
+
+        self::assertSame('GET', $transport->lastRequest()->getMethod());
+        self::assertSame('/v1/delivery-estimates/3002', $transport->lastRequest()->getUri()->getPath());
+        self::assertSame('', $transport->lastRequest()->getUri()->getQuery());
+        self::assertSame('2026-12-23 07:22:42', $estimate->estimatedDeliveryDate?->format('Y-m-d H:i:s'));
+        self::assertSame('in seconds', $estimate->formattedEstimatedDeliveryDate);
+    }
+
+    public function test_delivery_estimate_sends_the_timezone(): void
+    {
+        $transport = new FakeTransport([Psr7Factory::response(200, '{}')]);
+        $client = TestClientFactory::make($transport);
+
+        $estimate = $client->transfer()->deliveryEstimate(3002, ' Australia/Sydney ');
+
+        self::assertSame('timezone=Australia%2FSydney', $transport->lastRequest()->getUri()->getQuery());
+        self::assertNull($estimate->estimatedDeliveryDate);
+        self::assertSame('', $estimate->formattedEstimatedDeliveryDate);
+    }
 }

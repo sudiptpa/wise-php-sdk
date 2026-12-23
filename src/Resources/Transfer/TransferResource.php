@@ -7,6 +7,7 @@ namespace Sujip\Wise\Resources\Transfer;
 use Sujip\Wise\Resources\Resource;
 use Sujip\Wise\Resources\Transfer\Collections\TransferCollection;
 use Sujip\Wise\Resources\Transfer\Models\Transfer;
+use Sujip\Wise\Resources\Transfer\Models\TransferDeliveryEstimate;
 use Sujip\Wise\Resources\Transfer\Models\TransferRequirements;
 use Sujip\Wise\Resources\Transfer\Requests\CreateTransferRequest;
 use Sujip\Wise\Resources\Transfer\Requests\ListTransfersRequest;
@@ -26,6 +27,20 @@ final class TransferResource extends Resource
         $payload = $this->client->request('GET', "/v1/transfers/{$transferId}");
 
         return Transfer::fromArray($payload);
+    }
+
+    /**
+     * Returns when Wise currently expects the money to reach the recipient. This is not a guarantee.
+     *
+     * @param  string|null  $timezone  timezone id for the formatted text, for example `Australia/Sydney`. Wise uses UTC when it is left out.
+     */
+    public function deliveryEstimate(int $transferId, ?string $timezone = null): TransferDeliveryEstimate
+    {
+        $payload = $this->client->request('GET', "/v1/delivery-estimates/{$transferId}", query: [
+            'timezone' => $timezone === null || trim($timezone) === '' ? null : trim($timezone),
+        ]);
+
+        return TransferDeliveryEstimate::fromArray($payload);
     }
 
     public function list(?ListTransfersRequest $request = null): TransferCollection
