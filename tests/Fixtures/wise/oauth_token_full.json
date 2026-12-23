@@ -1,0 +1,11 @@
+{
+  "access_token": "at_123",
+  "token_type": "bearer",
+  "refresh_token": "rt_123",
+  "expires_in": 43199,
+  "expires_at": "2026-12-24T06:00:00Z",
+  "refresh_token_expires_in": 628639201,
+  "refresh_token_expires_at": "2046-12-23T18:00:00Z",
+  "scope": "transfers",
+  "created_at": "2026-12-23T18:00:00Z"
+}
