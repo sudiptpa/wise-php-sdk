@@ -17,6 +17,7 @@ final readonly class CreateRecipientAccountRequest
         public string $currency,
         public string $type,
         public array $details,
+        public ?bool $ownedByCustomer = null,
     ) {
         if ($this->profile <= 0) {
             throw new ValidationException('profile must be greater than zero.');
@@ -44,12 +45,13 @@ final readonly class CreateRecipientAccountRequest
      */
     public function toArray(): array
     {
-        return [
+        return array_filter([
             'profile' => $this->profile,
             'accountHolderName' => $this->accountHolderName,
             'currency' => strtoupper($this->currency),
             'type' => $this->type,
             'details' => $this->details,
-        ];
+            'ownedByCustomer' => $this->ownedByCustomer,
+        ], static fn (mixed $value): bool => $value !== null);
     }
 }

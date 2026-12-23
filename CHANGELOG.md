@@ -2,10 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
 ### Added
 - `UpdateQuoteRequest` takes `targetAccount` and `payOut`, so a quote can be updated with the recipient before the transfer is created. `Quote` exposes `targetAccount` and `payOut`.
+- `CreateRecipientAccountRequest` takes `ownedByCustomer`.
+- `CreateAuthenticatedQuoteRequest` takes `targetAccount`, `payOut`, `preferredPayIn` and `paymentMetadata`.
+- `GetBalanceStatementRequest` takes `statementLocale`.
+- `CompareProvidersRequest` accepts the `payInMethod`, `midMarketRate`, `wiseFee`, `wiseEstimatedDelivery` and `wiseQuoteCreatedTime` options.
 - `recipientAccount()->requirements()` and `refreshRequirements()` return the recipient account types and fields Wise requires for a quote, and the fields that appear once earlier values are known (for example `address.state` after `address.country` is `US`).
 - `recipientAccount()->search()` lists recipients a page at a time with `currency`, `types`, `ownedByCustomer`, `size` and `seekPosition` filters. `recipientAccount()->deactivate()` deactivates a recipient. `recipientAccount()->list()` takes an optional `currency`.
 - `transfer()->deliveryEstimate()` returns the time Wise expects a transfer to arrive, with an optional `timezone` for the formatted text.

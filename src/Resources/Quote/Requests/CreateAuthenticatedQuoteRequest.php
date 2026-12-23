@@ -8,11 +8,18 @@ use Sujip\Wise\Exceptions\ValidationException;
 
 final readonly class CreateAuthenticatedQuoteRequest
 {
+    /**
+     * @param  array<string, mixed>|null  $paymentMetadata  for example `['transferNature' => '...']`
+     */
     public function __construct(
         public string $sourceCurrency,
         public string $targetCurrency,
         public ?float $sourceAmount,
         public ?float $targetAmount,
+        public ?int $targetAccount = null,
+        public ?string $payOut = null,
+        public ?string $preferredPayIn = null,
+        public ?array $paymentMetadata = null,
     ) {
         $this->assertCurrency($this->sourceCurrency, 'sourceCurrency');
         $this->assertCurrency($this->targetCurrency, 'targetCurrency');
@@ -27,6 +34,16 @@ final readonly class CreateAuthenticatedQuoteRequest
 
         if ($this->targetAmount !== null && $this->targetAmount <= 0) {
             throw new ValidationException('targetAmount must be greater than zero.');
+        }
+
+        if ($this->targetAccount !== null && $this->targetAccount <= 0) {
+            throw new ValidationException('targetAccount must be greater than zero.');
+        }
+
+        foreach (['payOut' => $this->payOut, 'preferredPayIn' => $this->preferredPayIn] as $field => $value) {
+            if ($value !== null && trim($value) === '') {
+                throw new ValidationException("{$field} cannot be an empty string.");
+            }
         }
     }
 
@@ -50,6 +67,10 @@ final readonly class CreateAuthenticatedQuoteRequest
             'targetCurrency' => strtoupper($this->targetCurrency),
             'sourceAmount' => $this->sourceAmount,
             'targetAmount' => $this->targetAmount,
+            'targetAccount' => $this->targetAccount,
+            'payOut' => $this->payOut,
+            'preferredPayIn' => $this->preferredPayIn,
+            'paymentMetadata' => $this->paymentMetadata,
         ], static fn (mixed $value): bool => $value !== null);
     }
 

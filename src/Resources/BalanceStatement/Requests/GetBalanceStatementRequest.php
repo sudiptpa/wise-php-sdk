@@ -13,6 +13,7 @@ final readonly class GetBalanceStatementRequest
         public ?DateTimeInterface $intervalEnd = null,
         public ?string $type = null,
         public ?string $currency = null,
+        public ?string $statementLocale = null,
     ) {}
 
     /**
@@ -25,6 +26,7 @@ final readonly class GetBalanceStatementRequest
             'intervalEnd' => $this->intervalEnd?->format(DATE_ATOM),
             'type' => $this->type,
             'currency' => $this->currency === null ? null : strtoupper($this->currency),
+            'statementLocale' => $this->statementLocale,
         ], static fn (mixed $value): bool => $value !== null);
     }
 }
