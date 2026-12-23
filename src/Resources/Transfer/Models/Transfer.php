@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Sujip\Wise\Resources\Transfer\Models;
 
+use DateTimeImmutable;
 use Sujip\Wise\Contracts\Hydratable;
 use Sujip\Wise\Hydration\Cast;
 use Sujip\Wise\Resources\Transfer\Enums\TransferStatus;
+use Sujip\Wise\Resources\Transfer\Enums\TransferType;
 
 final readonly class Transfer implements Hydratable
 {
@@ -15,6 +17,16 @@ final readonly class Transfer implements Hydratable
         public int $targetAccount,
         public ?string $quoteUuid,
         public string $status,
+        public ?string $type = null,
+        public ?string $reference = null,
+        public ?string $sourceCurrency = null,
+        public ?float $sourceValue = null,
+        public ?string $targetCurrency = null,
+        public ?float $targetValue = null,
+        public ?float $rate = null,
+        public ?DateTimeImmutable $created = null,
+        public ?string $customerTransactionId = null,
+        public ?bool $hasActiveIssues = null,
     ) {}
 
     public static function fromArray(array $data): static
@@ -24,7 +36,22 @@ final readonly class Transfer implements Hydratable
             targetAccount: Cast::int($data, 'targetAccount', 0) ?? 0,
             quoteUuid: Cast::string($data, 'quoteUuid'),
             status: strtolower(Cast::string($data, 'status', '') ?? ''),
+            type: Cast::string($data, 'type'),
+            reference: Cast::string($data, 'reference'),
+            sourceCurrency: Cast::string($data, 'sourceCurrency'),
+            sourceValue: Cast::float($data, 'sourceValue'),
+            targetCurrency: Cast::string($data, 'targetCurrency'),
+            targetValue: Cast::float($data, 'targetValue'),
+            rate: Cast::float($data, 'rate'),
+            created: Cast::dateTime($data, 'created'),
+            customerTransactionId: Cast::string($data, 'customerTransactionId'),
+            hasActiveIssues: Cast::bool($data, 'hasActiveIssues'),
         );
+    }
+
+    public function typeEnum(): ?TransferType
+    {
+        return $this->type === null ? null : TransferType::tryFrom($this->type);
     }
 
     public function statusEnum(): ?TransferStatus
