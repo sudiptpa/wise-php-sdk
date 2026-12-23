@@ -1,0 +1,22 @@
+{
+  "id": 12345679,
+  "profileId": 87654321,
+  "state": "ACTIVE",
+  "accountHolderName": "Jane Doe",
+  "country": "US",
+  "accountIdentification": {
+    "usAccountIdentification": {
+      "routingNumber": "000000000",
+      "accountNumber": "000000000000",
+      "institutionAddress": {
+        "townName": "New York",
+        "country": "US",
+        "addressLines": ["1 Example Street"],
+        "postCode": "00000",
+        "countrySubDivision": "NY"
+      },
+      "bic": "TESTUS33",
+      "institutionName": "Example Bank"
+    }
+  }
+}
