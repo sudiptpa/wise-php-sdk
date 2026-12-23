@@ -20,6 +20,8 @@ final readonly class Quote implements Hydratable
         public Rate $rate,
         public DeliveryEstimate $deliveryEstimate,
         private string $statusValue = '',
+        public ?int $targetAccount = null,
+        public ?string $payOut = null,
     ) {}
 
     public static function fromArray(array $data): static
@@ -39,6 +41,8 @@ final readonly class Quote implements Hydratable
             rate: Rate::fromArray($data),
             deliveryEstimate: DeliveryEstimate::fromArray($data),
             statusValue: strtoupper(Cast::string($data, 'status', '') ?? ''),
+            targetAccount: Cast::int($data, 'targetAccount'),
+            payOut: Cast::string($data, 'payOut'),
         );
     }
 
