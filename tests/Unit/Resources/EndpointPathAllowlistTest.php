@@ -73,6 +73,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'GET /v1/rates',
             'GET /v1/transfers',
             'GET /v1/transfers/{$transferId}',
+            'GET /v1/transfers/{$transferId}/payments',
             'GET /v1/users/{$userId}',
             'GET /v1/users/{$userId}/contact-email',
             'GET /v2/accounts',

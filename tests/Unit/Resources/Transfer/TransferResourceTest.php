@@ -169,4 +169,33 @@ final class TransferResourceTest extends TestCase
         self::assertNull($estimate->estimatedDeliveryDate);
         self::assertSame('', $estimate->formattedEstimatedDeliveryDate);
     }
+
+    public function test_lists_the_payments_that_funded_a_transfer(): void
+    {
+        $fixture = (string) file_get_contents(__DIR__.'/../../../Fixtures/wise/transfer_payments.json');
+        $transport = new FakeTransport([Psr7Factory::response(200, $fixture)]);
+        $client = TestClientFactory::make($transport);
+
+        $payments = $client->transfer()->payments(2150302897);
+
+        self::assertSame('GET', $transport->lastRequest()->getMethod());
+        self::assertSame('/v1/transfers/2150302897/payments', $transport->lastRequest()->getUri()->getPath());
+        self::assertCount(1, $payments);
+        $payment = $payments->all()[0];
+        self::assertSame(6700058, $payment->id);
+        self::assertSame('BALANCE', $payment->method);
+        self::assertNull($payment->pricingVariant);
+        self::assertSame(11.23, $payment->amount);
+        self::assertSame('USD', $payment->currency);
+        self::assertSame('2026-12-23 09:02:40', $payment->timeCreated?->format('Y-m-d H:i:s'));
+        self::assertSame('2026-12-23 09:02:40', $payment->timeUpdated?->format('Y-m-d H:i:s'));
+    }
+
+    public function test_payments_list_is_empty_before_the_transfer_is_funded(): void
+    {
+        $transport = new FakeTransport([Psr7Factory::response(200, '[]')]);
+        $client = TestClientFactory::make($transport);
+
+        self::assertCount(0, $client->transfer()->payments(2150302897));
+    }
 }

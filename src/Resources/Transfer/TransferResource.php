@@ -6,8 +6,10 @@ namespace Sujip\Wise\Resources\Transfer;
 
 use Sujip\Wise\Resources\Resource;
 use Sujip\Wise\Resources\Transfer\Collections\TransferCollection;
+use Sujip\Wise\Resources\Transfer\Collections\TransferPaymentCollection;
 use Sujip\Wise\Resources\Transfer\Models\Transfer;
 use Sujip\Wise\Resources\Transfer\Models\TransferDeliveryEstimate;
+use Sujip\Wise\Resources\Transfer\Models\TransferPayment;
 use Sujip\Wise\Resources\Transfer\Models\TransferRequirements;
 use Sujip\Wise\Resources\Transfer\Requests\CreateTransferRequest;
 use Sujip\Wise\Resources\Transfer\Requests\ListTransfersRequest;
@@ -41,6 +43,22 @@ final class TransferResource extends Resource
         ]);
 
         return TransferDeliveryEstimate::fromArray($payload);
+    }
+
+    /**
+     * Lists the completed payments that funded a transfer. The list is empty until the transfer is funded.
+     */
+    public function payments(int $transferId): TransferPaymentCollection
+    {
+        $payload = $this->client->request('GET', "/v1/transfers/{$transferId}/payments");
+        $items = [];
+        foreach ($payload as $item) {
+            if (is_array($item)) {
+                $items[] = TransferPayment::fromArray($item);
+            }
+        }
+
+        return new TransferPaymentCollection($items);
     }
 
     public function list(?ListTransfersRequest $request = null): TransferCollection
