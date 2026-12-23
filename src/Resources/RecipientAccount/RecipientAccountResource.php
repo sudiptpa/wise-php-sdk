@@ -9,6 +9,7 @@ use Sujip\Wise\Resources\RecipientAccount\Collections\AccountRequirementCollecti
 use Sujip\Wise\Resources\RecipientAccount\Collections\RecipientAccountCollection;
 use Sujip\Wise\Resources\RecipientAccount\Models\AccountRequirement;
 use Sujip\Wise\Resources\RecipientAccount\Models\RecipientAccount;
+use Sujip\Wise\Resources\RecipientAccount\Models\RecipientCompatibility;
 use Sujip\Wise\Resources\RecipientAccount\Models\RecipientListPage;
 use Sujip\Wise\Resources\RecipientAccount\Requests\CreateRecipientAccountRequest;
 use Sujip\Wise\Resources\RecipientAccount\Requests\RefreshAccountRequirementsRequest;
@@ -77,6 +78,19 @@ final class RecipientAccountResource extends Resource
     public function deactivate(int $accountId): void
     {
         $this->client->request('DELETE', "/v1/accounts/{$accountId}");
+    }
+
+    /**
+     * Checks a recipient against a quote before a transfer is created. Wise validates the recipient's details
+     * again, checks the fields the quote's route needs (for example an address for USD) and, for supported
+     * currencies, verifies the details with the recipient's bank. Wise answers 422 when something is missing.
+     */
+    public function checkCompatibility(int $accountId, string $quoteId): RecipientCompatibility
+    {
+        $quoteId = $this->encodedQuoteId($quoteId);
+        $payload = $this->client->request('POST', "/v1/accounts/{$accountId}/quotes/{$quoteId}/compatibility");
+
+        return RecipientCompatibility::fromArray($payload);
     }
 
     public function get(int $accountId): RecipientAccount

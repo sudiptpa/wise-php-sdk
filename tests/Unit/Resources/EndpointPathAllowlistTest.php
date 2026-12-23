@@ -90,6 +90,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'PATCH /v3/profiles/{$profileId}/quotes/{$quoteId}',
             'POST /oauth/token',
             'POST /v1/accounts',
+            'POST /v1/accounts/{$accountId}/quotes/{$quoteId}/compatibility',
             'POST /v1/address-requirements',
             'POST /v1/addresses',
             'POST /v1/profiles/{$profileId}/account-details-orders',

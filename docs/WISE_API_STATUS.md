@@ -24,6 +24,7 @@ Status legend:
 | Recipient Account | `GET /v2/accounts` | Implemented | paged search with filters, leaves out the profile's own balance accounts |
 | Recipient Account | `DELETE /v1/accounts/{accountId}` | Implemented | deactivate |
 | Recipient Account | `GET /v1/accounts/{accountId}` | Implemented | get |
+| Recipient Account | `POST /v1/accounts/{accountId}/quotes/{quoteId}/compatibility` | Implemented | check a recipient against a quote. Confirmation results are untested live, the sandbox returns none |
 | Recipient Account | `GET /v1/quotes/{quoteId}/account-requirements` | Implemented | fields needed for a route |
 | Recipient Account | `POST /v1/quotes/{quoteId}/account-requirements` | Implemented | refresh fields from values entered so far |
 | Transfer | `POST /v1/transfers` | Implemented | create |
@@ -81,6 +82,7 @@ These resources are available in Wise's current API reference, but are intention
 
 | Resource | Status | Reason |
 |---|---|---|
+| Recipient confirmation acceptance (`PATCH /accounts/{accountId}/confirmations`) | Planned | the sandbox never creates a confirmation, so it cannot be tested yet |
 | 3D Secure Authentication | Planned | not in current payment-core SDK scope |
 | Additional Customer Verification | Planned | not in current payment-core SDK scope |
 | Batch Group | Planned | not in current payment-core SDK scope |
