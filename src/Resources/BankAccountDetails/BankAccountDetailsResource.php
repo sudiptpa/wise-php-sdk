@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sujip\Wise\Resources\BankAccountDetails;
 
+use Sujip\Wise\Exceptions\ValidationException;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsCollection;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsOrderCollection;
 use Sujip\Wise\Resources\BankAccountDetails\Models\BankAccountDetail;
@@ -43,9 +44,20 @@ final class BankAccountDetailsResource extends Resource
         return new BankAccountDetailsCollection($items);
     }
 
-    public function listOrders(int $profileId): BankAccountDetailsOrderCollection
+    /**
+     * Wise requires the currency. Leaving it out is deprecated and the request is rejected by the API.
+     */
+    public function listOrders(int $profileId, ?string $currency = null): BankAccountDetailsOrderCollection
     {
-        $payload = $this->client->request('GET', "/v3/profiles/{$profileId}/account-details-orders");
+        if ($currency !== null && preg_match('/^[A-Z]{3}$/i', $currency) !== 1) {
+            throw new ValidationException('currency must be a valid 3-letter currency code.');
+        }
+
+        $payload = $this->client->request(
+            'GET',
+            "/v3/profiles/{$profileId}/account-details-orders",
+            query: ['currency' => $currency === null ? null : strtoupper($currency)],
+        );
         $items = [];
         foreach ($payload as $item) {
             if (is_array($item)) {

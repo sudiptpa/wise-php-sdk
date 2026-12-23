@@ -59,9 +59,16 @@ final class BalanceResource extends Resource
         return BalanceMovement::fromArray($payload);
     }
 
-    public function capacity(int $profileId): BalanceCapacity
+    /**
+     * Wise requires the currency. Leaving it out is deprecated and the request is rejected by the API.
+     */
+    public function capacity(int $profileId, ?string $currency = null): BalanceCapacity
     {
-        $payload = $this->client->request('GET', "/v1/profiles/{$profileId}/balance-capacity");
+        $payload = $this->client->request(
+            'GET',
+            "/v1/profiles/{$profileId}/balance-capacity",
+            query: ['currency' => $this->normalizeOptionalCurrency($currency)],
+        );
 
         return BalanceCapacity::fromArray($payload);
     }
@@ -83,5 +90,18 @@ final class BalanceResource extends Resource
         $payload = $this->client->request('GET', "/v1/profiles/{$profileId}/total-funds/{$normalizedCurrency}");
 
         return TotalFunds::fromArray($payload);
+    }
+
+    private function normalizeOptionalCurrency(?string $currency): ?string
+    {
+        if ($currency === null) {
+            return null;
+        }
+
+        if (preg_match('/^[A-Z]{3}$/i', $currency) !== 1) {
+            throw new ValidationException('currency must be a valid 3-letter currency code.');
+        }
+
+        return strtoupper($currency);
     }
 }

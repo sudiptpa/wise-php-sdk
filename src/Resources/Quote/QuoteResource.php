@@ -26,14 +26,14 @@ final class QuoteResource extends Resource
         return Quote::fromArray($payload);
     }
 
-    public function get(int $profileId, int $quoteId): Quote
+    public function get(int $profileId, int|string $quoteId): Quote
     {
         $payload = $this->client->request('GET', "/v3/profiles/{$profileId}/quotes/{$quoteId}");
 
         return Quote::fromArray($payload);
     }
 
-    public function update(int $profileId, int $quoteId, UpdateQuoteRequest $request): Quote
+    public function update(int $profileId, int|string $quoteId, UpdateQuoteRequest $request): Quote
     {
         $payload = $this->client->request('PATCH', "/v3/profiles/{$profileId}/quotes/{$quoteId}", body: $request->toArray());
 
