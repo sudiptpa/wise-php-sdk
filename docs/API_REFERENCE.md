@@ -23,6 +23,8 @@ Auth labels in this file:
 | `recipientAccount()->create()` | `POST` | `/v1/accounts` | token/oauth2 | `CreateRecipientAccountRequest` | `RecipientAccount` |
 | `recipientAccount()->list()` | `GET` | `/v1/accounts` | token/oauth2 | optional `profile` query | `RecipientAccountCollection` |
 | `recipientAccount()->get()` | `GET` | `/v1/accounts/{accountId}` | token/oauth2 | - | `RecipientAccount` |
+| `recipientAccount()->requirements()` | `GET` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | optional `originatorLegalEntityType`, `addressRequired` | `AccountRequirementCollection` |
+| `recipientAccount()->refreshRequirements()` | `POST` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | `RefreshAccountRequirementsRequest` | `AccountRequirementCollection` |
 
 ## Transfer
 

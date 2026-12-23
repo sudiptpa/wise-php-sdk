@@ -22,6 +22,8 @@ Status legend:
 | Recipient Account | `POST /v1/accounts` | Implemented | create |
 | Recipient Account | `GET /v1/accounts` | Implemented | list |
 | Recipient Account | `GET /v1/accounts/{accountId}` | Implemented | get |
+| Recipient Account | `GET /v1/quotes/{quoteId}/account-requirements` | Implemented | fields needed for a route |
+| Recipient Account | `POST /v1/quotes/{quoteId}/account-requirements` | Implemented | refresh fields from values entered so far |
 | Transfer | `POST /v1/transfers` | Implemented | create |
 | Transfer | `GET /v1/transfers/{transferId}` | Implemented | get |
 | Transfer | `GET /v1/transfers` | Implemented | list with filters |

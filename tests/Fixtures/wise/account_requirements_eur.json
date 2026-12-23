@@ -1,0 +1,242 @@
+[
+    {
+        "type": "iban",
+        "title": "Inside Europe",
+        "usageInfo": null,
+        "fields": [
+            {
+                "name": "Recipient type",
+                "group": [
+                    {
+                        "key": "legalType",
+                        "name": "Recipient type",
+                        "type": "select",
+                        "refreshRequirementsOnChange": true,
+                        "required": true,
+                        "displayFormat": null,
+                        "example": "",
+                        "minLength": null,
+                        "maxLength": null,
+                        "validationRegexp": null,
+                        "validationAsync": null,
+                        "valuesAllowed": [
+                            {
+                                "key": "PRIVATE",
+                                "name": "Person"
+                            },
+                            {
+                                "key": "BUSINESS",
+                                "name": "Business"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "Email (Optional)",
+                "group": [
+                    {
+                        "key": "email",
+                        "name": "Email (Optional)",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": false,
+                        "displayFormat": null,
+                        "example": "example@example.ex",
+                        "minLength": null,
+                        "maxLength": 255,
+                        "validationRegexp": "\\s*[a-zA-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+\\s*",
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            },
+            {
+                "name": "Full name of the account holder",
+                "group": [
+                    {
+                        "key": "accountHolderName",
+                        "name": "Full name of the account holder",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": true,
+                        "displayFormat": null,
+                        "example": "",
+                        "minLength": 2,
+                        "maxLength": 140,
+                        "validationRegexp": "^[0-9A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017e-_()'\u2019*,.%#^@&/\\-?:{}~<>+$\"\\[\\]\\\\ ]+$",
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            },
+            {
+                "name": "Bank code (BIC/SWIFT)",
+                "group": [
+                    {
+                        "key": "BIC",
+                        "name": "Bank code (BIC/SWIFT)",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": false,
+                        "displayFormat": null,
+                        "example": "BARCGB22XXX",
+                        "minLength": 8,
+                        "maxLength": 11,
+                        "validationRegexp": "^[A-Za-z]{6}[A-Za-z\\d]{2}([A-Za-z\\d]{3})?$",
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            },
+            {
+                "name": "IBAN",
+                "group": [
+                    {
+                        "key": "IBAN",
+                        "name": "IBAN",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": true,
+                        "displayFormat": "**** **** **** **** **** **** **** ****",
+                        "example": "",
+                        "minLength": 14,
+                        "maxLength": 42,
+                        "validationRegexp": "^[a-zA-Z]{2}[a-zA-Z0-9 ]{12,40}$",
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "email",
+        "title": "Email",
+        "usageInfo": null,
+        "fields": [
+            {
+                "name": "Email (Optional)",
+                "group": [
+                    {
+                        "key": "email",
+                        "name": "Email (Optional)",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": true,
+                        "displayFormat": null,
+                        "example": "example@example.ex",
+                        "minLength": null,
+                        "maxLength": 255,
+                        "validationRegexp": "\\s*[a-zA-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+\\s*",
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            },
+            {
+                "name": "Full name of the account holder",
+                "group": [
+                    {
+                        "key": "accountHolderName",
+                        "name": "Full name of the account holder",
+                        "type": "text",
+                        "refreshRequirementsOnChange": false,
+                        "required": true,
+                        "displayFormat": null,
+                        "example": "",
+                        "minLength": 2,
+                        "maxLength": 255,
+                        "validationRegexp": null,
+                        "validationAsync": null,
+                        "valuesAllowed": null
+                    }
+                ]
+            },
+            {
+                "name": "Recipient's preferred language",
+                "group": [
+                    {
+                        "key": "language",
+                        "name": "Recipient's preferred language",
+                        "type": "select",
+                        "refreshRequirementsOnChange": false,
+                        "required": false,
+                        "displayFormat": null,
+                        "example": "",
+                        "minLength": null,
+                        "maxLength": null,
+                        "validationRegexp": null,
+                        "validationAsync": null,
+                        "valuesAllowed": [
+                            {
+                                "key": "cs",
+                                "name": "Czech"
+                            },
+                            {
+                                "key": "de",
+                                "name": "German"
+                            },
+                            {
+                                "key": "en",
+                                "name": "English"
+                            },
+                            {
+                                "key": "es",
+                                "name": "Spanish"
+                            },
+                            {
+                                "key": "fr",
+                                "name": "French"
+                            },
+                            {
+                                "key": "hu",
+                                "name": "Hungarian"
+                            },
+                            {
+                                "key": "id",
+                                "name": "Indonesian"
+                            },
+                            {
+                                "key": "it",
+                                "name": "Italian"
+                            },
+                            {
+                                "key": "ja",
+                                "name": "Japanese"
+                            },
+                            {
+                                "key": "nl",
+                                "name": "Dutch"
+                            },
+                            {
+                                "key": "pt",
+                                "name": "Portuguese"
+                            },
+                            {
+                                "key": "pl",
+                                "name": "Polish"
+                            },
+                            {
+                                "key": "ru",
+                                "name": "Russian"
+                            },
+                            {
+                                "key": "ro",
+                                "name": "Romanian"
+                            },
+                            {
+                                "key": "tr",
+                                "name": "Turkish"
+                            },
+                            {
+                                "key": "zh",
+                                "name": "Chinese"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

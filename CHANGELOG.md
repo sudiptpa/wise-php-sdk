@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- `recipientAccount()->requirements()` and `refreshRequirements()` return the recipient account types and fields Wise requires for a quote, and the fields that appear once earlier values are known (for example `address.state` after `address.country` is `US`).
 - `ClientCredentialsTokenProvider` gets a client credentials token and renews it shortly before it expires.
 - `CreateUserTokenRequest::clientCredentials()` and `registrationCodeForEmail()`.
 - `UserToken` now has `expiresAt`, `refreshTokenExpiresIn`, `refreshTokenExpiresAt`, `scope` and `createdAt`, and an `accessTokenExpiry()` helper.
