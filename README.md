@@ -288,24 +288,36 @@ Notes:
 ## Webhooks
 Create subscriptions through `WebhookResource`.
 
-Verify payload signatures before processing:
+Wise signs every delivery with an RSA key. Verify the `X-Signature-SHA256` header against the raw request body before you process it:
 ```php
-use Sujip\Wise\Resources\Webhook\WebhookVerifier;
+use Sujip\Wise\Resources\Webhook\WebhookSignatureVerifier;
 
 $payload = file_get_contents('php://input') ?: '';
 $signature = $_SERVER['HTTP_X_SIGNATURE_SHA256'] ?? '';
-$secret = 'your-webhook-secret';
 
-$ok = (new WebhookVerifier())->verify($payload, $signature, $secret);
+// Use ::production() for live traffic.
+$ok = WebhookSignatureVerifier::sandbox()->verify($payload, $signature);
 ```
 
-Replay protection helper:
+To create a subscription, use the request builder that sends the body Wise expects:
 ```php
+use Sujip\Wise\Resources\Webhook\Requests\CreateWebhookSubscriptionRequest;
+
+$subscription = $wise->webhook()->createProfileSubscription(
+    $profileId,
+    CreateWebhookSubscriptionRequest::for('Transfers', 'transfers#state-change', 'https://example.com/wise-webhook'),
+);
+```
+
+Replay protection helper. Use the `X-Delivery-Id` header and the event `sent_at` time:
+```php
+use Sujip\Wise\Resources\Webhook\Models\WebhookEvent;
 use Sujip\Wise\Resources\Webhook\WebhookReplayProtector;
 use Sujip\Wise\Support\InMemoryWebhookReplayStore;
 
+$event = WebhookEvent::fromArray(json_decode($payload, true) ?: []);
 $replayProtector = new WebhookReplayProtector(new InMemoryWebhookReplayStore(), 300);
-$replayProtector->validate($eventId, $eventTimestamp);
+$replayProtector->validate($_SERVER['HTTP_X_DELIVERY_ID'] ?? '', (int) $event->sentAtTimestamp());
 ```
 
 Redis replay store example:
