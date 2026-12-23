@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
 ### Added
 - `UpdateQuoteRequest` takes `targetAccount` and `payOut`, so a quote can be updated with the recipient before the transfer is created. `Quote` exposes `targetAccount` and `payOut`.
