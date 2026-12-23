@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Sujip\Wise\Resources\Webhook;
 
+/**
+ * @deprecated Wise signs webhooks with an RSA key, not an HMAC secret. Use {@see WebhookSignatureVerifier}.
+ */
 final class WebhookVerifier
 {
     public function verify(string $payload, string $providedSignature, string $secret): bool
