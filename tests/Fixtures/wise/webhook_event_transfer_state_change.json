@@ -1,0 +1,17 @@
+{
+  "data": {
+    "resource": {
+      "id": 3002,
+      "profile_id": 123,
+      "account_id": 2001,
+      "type": "transfer"
+    },
+    "current_state": "incoming_payment_waiting",
+    "previous_state": null,
+    "occurred_at": "2026-12-23T06:57:48.631Z"
+  },
+  "subscription_id": "3072d9f9-5f4e-4985-a8c8-da0ede681f3b",
+  "event_type": "transfers#state-change",
+  "schema_version": "4.0.0",
+  "sent_at": "2026-12-23T06:57:48.766Z"
+}

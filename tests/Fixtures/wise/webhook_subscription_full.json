@@ -1,0 +1,22 @@
+{
+  "id": "3072d9f9-5f4e-4985-a8c8-da0ede681f3b",
+  "name": "Transfers Hook",
+  "delivery": {
+    "version": "4.0.0",
+    "url": "https://example.com/hook",
+    "mtls_enabled": null
+  },
+  "trigger_on": "transfers#state-change",
+  "created_by": {
+    "type": "user",
+    "id": "4001"
+  },
+  "created_at": "2026-12-23T06:54:06Z",
+  "scope": {
+    "domain": "profile",
+    "id": "123",
+    "applicationDomain": false
+  },
+  "request_headers": null,
+  "enabled": true
+}

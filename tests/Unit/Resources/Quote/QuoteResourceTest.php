@@ -55,4 +55,21 @@ final class QuoteResourceTest extends TestCase
         self::assertSame('PATCH', $transport->lastRequest()->getMethod());
         self::assertStringContainsString('targetAmount', (string) $transport->lastRequest()->getBody());
     }
+
+    public function test_gets_and_updates_quote_with_uuid_id(): void
+    {
+        $fixture = file_get_contents(__DIR__.'/../../../Fixtures/wise/quote.json');
+        $transport = new FakeTransport([
+            Psr7Factory::response(200, (string) $fixture),
+            Psr7Factory::response(200, (string) $fixture),
+        ]);
+        $client = TestClientFactory::make($transport);
+        $uuid = '6a4c2f0e-1b7d-4c53-9d5e-2f8a9b1c3d4e';
+
+        $client->quote()->get(123, $uuid);
+        $client->quote()->update(123, $uuid, new UpdateQuoteRequest(targetAmount: 90.0));
+
+        self::assertSame("/v3/profiles/123/quotes/{$uuid}", $transport->requests()[0]->getUri()->getPath());
+        self::assertSame("/v3/profiles/123/quotes/{$uuid}", $transport->requests()[1]->getUri()->getPath());
+    }
 }

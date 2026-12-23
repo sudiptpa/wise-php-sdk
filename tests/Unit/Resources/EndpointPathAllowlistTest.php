@@ -53,6 +53,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'DELETE /v3/applications/{$clientKey}/subscriptions/{$subscriptionId}',
             'DELETE /v3/profiles/{$profileId}/subscriptions/{$subscriptionId}',
             'DELETE /v4/profiles/{$profileId}/balances/{$balanceId}',
+            'GET /2026Q4/balances/account-details/{$accountDetailsId}',
             'GET /v1/accounts',
             'GET /v1/accounts/{$accountId}',
             'GET /v1/address-requirements',
@@ -66,6 +67,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'GET /v1/profiles/{$profileId}/balance-statements/{$balanceId}/statement.json',
             'GET /v1/profiles/{$profileId}/total-funds/{$normalizedCurrency}',
             'GET /v1/rates',
+            'GET /v1/transfers',
             'GET /v1/transfers/{$transferId}',
             'GET /v1/users/{$userId}',
             'GET /v1/users/{$userId}/contact-email',
@@ -101,6 +103,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'POST /v3/profiles/{$profileId}/transfers/{$transferId}/payments',
             'POST /v3/quotes',
             'POST /v4/profiles/{$profileId}/balances',
+            'PUT /v1/transfers/{$transferId}/cancel',
             'PUT /v1/users/{$userId}/contact-email',
         ];
 

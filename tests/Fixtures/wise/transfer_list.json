@@ -1,0 +1,42 @@
+[
+  {
+    "id": 3002,
+    "user": 4001,
+    "targetAccount": 2001,
+    "sourceAccount": null,
+    "quote": null,
+    "quoteUuid": "6a4c2f0e-1b7d-4c53-9d5e-2f8a9b1c3d4e",
+    "status": "incoming_payment_waiting",
+    "reference": "",
+    "rate": 1.96633,
+    "created": "2026-12-23 06:50:18",
+    "business": null,
+    "hasActiveIssues": false,
+    "sourceCurrency": "GBP",
+    "sourceValue": 5.09,
+    "targetCurrency": "AUD",
+    "targetValue": 10,
+    "customerTransactionId": "aa29d72f-5805-4a15-951b-2dd87e9b0574",
+    "type": "standard"
+  },
+  {
+    "id": 3003,
+    "user": 4001,
+    "targetAccount": 2001,
+    "sourceAccount": null,
+    "quote": null,
+    "quoteUuid": "6a4c2f0e-1b7d-4c53-9d5e-2f8a9b1c3d4e",
+    "status": "incoming_payment_waiting",
+    "reference": "",
+    "rate": 1.96633,
+    "created": "2026-12-23 06:50:18",
+    "business": null,
+    "hasActiveIssues": false,
+    "sourceCurrency": "GBP",
+    "sourceValue": 5.09,
+    "targetCurrency": "AUD",
+    "targetValue": 10,
+    "customerTransactionId": "aa29d72f-5805-4a15-951b-2dd87e9b0574",
+    "type": "third_party"
+  }
+]

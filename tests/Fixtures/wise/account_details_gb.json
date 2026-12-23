@@ -1,0 +1,22 @@
+{
+  "id": 12345678,
+  "profileId": 87654321,
+  "state": "ACTIVE",
+  "accountHolderName": "Jane Doe",
+  "country": "GB",
+  "accountIdentification": {
+    "gbAccountIdentification": {
+      "iban": "GB00TEST00000000000000",
+      "sortCode": "000000",
+      "accountNumber": "00000000",
+      "institutionAddress": {
+        "townName": "London",
+        "country": "GB",
+        "addressLines": ["1 Example Street"],
+        "postCode": "AB1 2CD"
+      },
+      "bic": "TESTGB2L",
+      "institutionName": "Example Bank"
+    }
+  }
+}

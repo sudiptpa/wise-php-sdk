@@ -25,19 +25,19 @@ final class WebhookResource extends Resource
         return $this->mapCollection($payload);
     }
 
-    public function getApplicationSubscription(string $clientKey, int $subscriptionId): WebhookSubscription
+    public function getApplicationSubscription(string $clientKey, int|string $subscriptionId): WebhookSubscription
     {
         $payload = $this->client->request('GET', "/v3/applications/{$clientKey}/subscriptions/{$subscriptionId}");
 
         return WebhookSubscription::fromArray($payload);
     }
 
-    public function deleteApplicationSubscription(string $clientKey, int $subscriptionId): void
+    public function deleteApplicationSubscription(string $clientKey, int|string $subscriptionId): void
     {
         $this->client->request('DELETE', "/v3/applications/{$clientKey}/subscriptions/{$subscriptionId}");
     }
 
-    public function sendApplicationTestNotification(string $clientKey, int $subscriptionId): void
+    public function sendApplicationTestNotification(string $clientKey, int|string $subscriptionId): void
     {
         $this->client->request('POST', "/v3/applications/{$clientKey}/subscriptions/{$subscriptionId}/test-notifications");
     }
@@ -56,14 +56,14 @@ final class WebhookResource extends Resource
         return $this->mapCollection($payload);
     }
 
-    public function getProfileSubscription(int $profileId, int $subscriptionId): WebhookSubscription
+    public function getProfileSubscription(int $profileId, int|string $subscriptionId): WebhookSubscription
     {
         $payload = $this->client->request('GET', "/v3/profiles/{$profileId}/subscriptions/{$subscriptionId}");
 
         return WebhookSubscription::fromArray($payload);
     }
 
-    public function deleteProfileSubscription(int $profileId, int $subscriptionId): void
+    public function deleteProfileSubscription(int $profileId, int|string $subscriptionId): void
     {
         $this->client->request('DELETE', "/v3/profiles/{$profileId}/subscriptions/{$subscriptionId}");
     }

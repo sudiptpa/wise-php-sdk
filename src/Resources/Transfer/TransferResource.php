@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Sujip\Wise\Resources\Transfer;
 
 use Sujip\Wise\Resources\Resource;
+use Sujip\Wise\Resources\Transfer\Collections\TransferCollection;
 use Sujip\Wise\Resources\Transfer\Models\Transfer;
 use Sujip\Wise\Resources\Transfer\Models\TransferRequirements;
 use Sujip\Wise\Resources\Transfer\Requests\CreateTransferRequest;
+use Sujip\Wise\Resources\Transfer\Requests\ListTransfersRequest;
 use Sujip\Wise\Resources\Transfer\Requests\TransferRequirementsRequest;
 
 final class TransferResource extends Resource
@@ -22,6 +24,26 @@ final class TransferResource extends Resource
     public function get(int $transferId): Transfer
     {
         $payload = $this->client->request('GET', "/v1/transfers/{$transferId}");
+
+        return Transfer::fromArray($payload);
+    }
+
+    public function list(?ListTransfersRequest $request = null): TransferCollection
+    {
+        $payload = $this->client->request('GET', '/v1/transfers', query: $request?->toQuery() ?? []);
+        $items = [];
+        foreach ($payload as $item) {
+            if (is_array($item)) {
+                $items[] = Transfer::fromArray($item);
+            }
+        }
+
+        return new TransferCollection($items);
+    }
+
+    public function cancel(int $transferId): Transfer
+    {
+        $payload = $this->client->request('PUT', "/v1/transfers/{$transferId}/cancel");
 
         return Transfer::fromArray($payload);
     }

@@ -80,4 +80,24 @@ final class BalanceResourceTest extends TestCase
         self::assertSame('USD', $resultTotalFunds->totalWorth->currency);
         self::assertSame('/v1/profiles/123/total-funds/USD', $transport->requests()[3]->getUri()->getPath());
     }
+
+    public function test_capacity_sends_currency_query(): void
+    {
+        $capacity = file_get_contents(__DIR__.'/../../../Fixtures/wise/balance_capacity.json');
+        $transport = new FakeTransport([Psr7Factory::response(200, (string) $capacity)]);
+        $client = TestClientFactory::make($transport);
+
+        $client->balance()->capacity(123, 'gbp');
+
+        self::assertSame('/v1/profiles/123/balance-capacity', $transport->lastRequest()->getUri()->getPath());
+        self::assertSame('currency=GBP', $transport->lastRequest()->getUri()->getQuery());
+    }
+
+    public function test_capacity_rejects_invalid_currency(): void
+    {
+        $client = TestClientFactory::make(new FakeTransport([]));
+
+        $this->expectException(\Sujip\Wise\Exceptions\ValidationException::class);
+        $client->balance()->capacity(123, 'pound');
+    }
 }

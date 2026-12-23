@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Sujip\Wise\Resources\BankAccountDetails;
 
+use Sujip\Wise\Exceptions\ValidationException;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsCollection;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsOrderCollection;
+use Sujip\Wise\Resources\BankAccountDetails\Models\AccountDetails;
 use Sujip\Wise\Resources\BankAccountDetails\Models\BankAccountDetail;
 use Sujip\Wise\Resources\BankAccountDetails\Models\BankAccountDetailsOrder;
 use Sujip\Wise\Resources\BankAccountDetails\Models\PaymentReturn;
@@ -43,9 +45,30 @@ final class BankAccountDetailsResource extends Resource
         return new BankAccountDetailsCollection($items);
     }
 
-    public function listOrders(int $profileId): BankAccountDetailsOrderCollection
+    /**
+     * Fetches one set of account details by id. Wise supports GB, US and BE here and answers 404 for other countries.
+     */
+    public function get(int $accountDetailsId): AccountDetails
     {
-        $payload = $this->client->request('GET', "/v3/profiles/{$profileId}/account-details-orders");
+        $payload = $this->client->request('GET', "/2026Q4/balances/account-details/{$accountDetailsId}");
+
+        return AccountDetails::fromArray($payload);
+    }
+
+    /**
+     * Wise requires the currency. Leaving it out is deprecated and the request is rejected by the API.
+     */
+    public function listOrders(int $profileId, ?string $currency = null): BankAccountDetailsOrderCollection
+    {
+        if ($currency !== null && preg_match('/^[A-Z]{3}$/i', $currency) !== 1) {
+            throw new ValidationException('currency must be a valid 3-letter currency code.');
+        }
+
+        $payload = $this->client->request(
+            'GET',
+            "/v3/profiles/{$profileId}/account-details-orders",
+            query: ['currency' => $currency === null ? null : strtoupper($currency)],
+        );
         $items = [];
         foreach ($payload as $item) {
             if (is_array($item)) {
