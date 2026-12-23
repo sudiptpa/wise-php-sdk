@@ -23,7 +23,7 @@ final class AddressResource extends Resource
 
     public function list(?int $profileId = null): AddressCollection
     {
-        $payload = $this->client->request('GET', '/v1/addresses', query: ['profileId' => $profileId]);
+        $payload = $this->client->request('GET', '/v1/addresses', query: ['profile' => $profileId]);
         $items = [];
         foreach ($payload as $item) {
             if (is_array($item)) {

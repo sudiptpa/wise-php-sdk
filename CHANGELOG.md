@@ -26,6 +26,14 @@ All notable changes to this project will be documented in this file.
 - `RecipientAccount::$confirmationOutcome` is replaced by `RecipientAccount::$confirmations`, a `ConfirmationResult` that matches the `confirmations` object Wise returns. The old property read a key Wise never sends, so it was always null. `ConfirmationOutcome` is removed.
 
 ### Fixed
+- `contact()->create()` sends the `identifier` key Wise expects. It sent `rawIdentifier` before and Wise rejected it with a 400.
+- `Contact::$id` is now a string, because Wise returns a UUID. It was always `null` before. `currency` and `rawIdentifier` stay on the model but Wise does not return them.
+- `address()->list($profileId)` sends the `profile` query Wise expects. It sent `profileId`, which Wise ignores, so every address came back. `Address::$profileId` and `Address::$country` are filled from Wise's `profile` and `details.country`, and were `null` before.
+- `balance()->totalFunds()` reads the overdraft values from the nested `overdraft` object Wise returns. They were `null` before.
+- `balance()->capacity()` returns `hasLimit` and `depositLimit`, the fields Wise documents.
+- `BankAccountDetail::$currency` reads the currency code from the object Wise returns. It was `null` before.
+- `BankAccountDetailsOrder::$id` is now a string, because Wise returns a UUID. It also exposes `currency`, `balanceId` and `accountDetailsId`.
+- `rate()->list()` accepts `source` or `target` on its own. Wise returns every rate for that currency.
 - `balance()->create()` and `balance()->move()` send the `X-idempotence-uuid` header Wise requires, and take an optional `$idempotenceKey` for safe retries. Both calls failed with a 400 before.
 - `balance()->list()` asks for `STANDARD` balances when no type is given, because Wise requires the `types` query.
 - `POST /oauth/token` sends the client id and secret as HTTP Basic auth, as Wise requires. The secret is no longer in the form body, and each grant sends only its documented fields.

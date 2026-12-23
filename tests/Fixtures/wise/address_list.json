@@ -1,12 +1,13 @@
 [
   {
     "id": 7001,
-    "profileId": 123,
-    "country": "US",
+    "profile": 123,
     "details": {
+      "country": "us",
       "firstLine": "123 Main St",
       "city": "New York",
-      "postCode": "10001"
+      "postCode": "10001",
+      "state": "NY"
     }
   }
 ]

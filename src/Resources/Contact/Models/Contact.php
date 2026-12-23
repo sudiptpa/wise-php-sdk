@@ -10,7 +10,7 @@ use Sujip\Wise\Hydration\Cast;
 final readonly class Contact implements Hydratable
 {
     public function __construct(
-        public ?int $id,
+        public ?string $id,
         public ?string $name,
         public ?string $currency,
         public ?string $rawIdentifier,
@@ -19,7 +19,7 @@ final readonly class Contact implements Hydratable
     public static function fromArray(array $data): static
     {
         return new self(
-            id: Cast::int($data, 'id'),
+            id: Cast::string($data, 'id'),
             name: Cast::string($data, 'name'),
             currency: Cast::string($data, 'currency'),
             rawIdentifier: Cast::string($data, 'rawIdentifier'),

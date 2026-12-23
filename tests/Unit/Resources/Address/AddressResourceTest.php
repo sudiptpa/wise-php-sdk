@@ -31,7 +31,9 @@ final class AddressResourceTest extends TestCase
 
         $addresses = $client->address()->list(123);
         self::assertCount(1, $addresses->all());
-        self::assertStringContainsString('profileId=123', $transport->requests()[1]->getUri()->getQuery());
+        self::assertSame('profile=123', $transport->requests()[1]->getUri()->getQuery());
+        self::assertSame(123, $addresses->all()[0]->profileId);
+        self::assertSame('us', $addresses->all()[0]->country);
 
         $address = $client->address()->get(7001);
         self::assertSame(7001, $address->id);

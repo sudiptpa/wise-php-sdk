@@ -17,8 +17,9 @@ final readonly class ListRatesRequest
         public ?DateTimeInterface $to = null,
         public ?string $group = null,
     ) {
-        if (($this->source === null) !== ($this->target === null)) {
-            throw new ValidationException('source and target must be provided together.');
+        $needsPair = $this->time !== null || $this->from !== null || $this->to !== null || $this->group !== null;
+        if ($needsPair && ($this->source === null || $this->target === null)) {
+            throw new ValidationException('source and target are required with time, from, to or group.');
         }
 
         if ($this->source !== null && preg_match('/^[A-Z]{3}$/i', $this->source) !== 1) {

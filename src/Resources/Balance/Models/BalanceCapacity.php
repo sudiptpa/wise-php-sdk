@@ -5,13 +5,22 @@ declare(strict_types=1);
 namespace Sujip\Wise\Resources\Balance\Models;
 
 use Sujip\Wise\Contracts\Hydratable;
+use Sujip\Wise\Hydration\Cast;
 
 final readonly class BalanceCapacity implements Hydratable
 {
     /**
+     * `hasLimit` and `depositLimit` are the fields Wise documents. `currencies` and `available` are read when
+     * present and are empty or derived otherwise.
+     *
      * @param  list<string>  $currencies
      */
-    public function __construct(public array $currencies, public bool $available) {}
+    public function __construct(
+        public array $currencies,
+        public bool $available,
+        public ?bool $hasLimit = null,
+        public ?Money $depositLimit = null,
+    ) {}
 
     public static function fromArray(array $data): static
     {
@@ -33,9 +42,13 @@ final readonly class BalanceCapacity implements Hydratable
             $available = $data['available'];
         }
 
+        $limit = isset($data['depositLimit']) && is_array($data['depositLimit']) ? $data['depositLimit'] : [];
+
         return new self(
             currencies: array_values(array_unique($currencies)),
             available: $available,
+            hasLimit: Cast::bool($data, 'hasLimit'),
+            depositLimit: $limit === [] ? null : new Money(Cast::float($limit, 'amount', 0.0) ?? 0.0, strtoupper(Cast::string($limit, 'currency', '') ?? '')),
         );
     }
 

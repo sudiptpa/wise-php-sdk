@@ -24,8 +24,11 @@ final readonly class TotalFunds implements Hydratable
 
     public static function fromArray(array $data): static
     {
+        $overdraft = Cast::object($data, 'overdraft');
+
         $overdraftAvailableByCurrency = [];
-        foreach (Cast::list($data, 'overdraftAvailableByCurrency') as $item) {
+        $byCurrency = Cast::list($overdraft, 'availableByCurrency') ?: Cast::list($data, 'overdraftAvailableByCurrency');
+        foreach ($byCurrency as $item) {
             $overdraftAvailableByCurrency[] = Money::fromArray($item);
         }
 
@@ -33,10 +36,20 @@ final readonly class TotalFunds implements Hydratable
             totalWorth: Money::fromArray(Cast::object($data, 'totalWorth')),
             totalAvailable: Money::fromArray(Cast::object($data, 'totalAvailable')),
             totalCash: Money::fromArray(Cast::object($data, 'totalCash')),
-            overdraftAvailable: Cast::object($data, 'overdraftAvailable') === [] ? null : Money::fromArray(Cast::object($data, 'overdraftAvailable')),
-            overdraftLimit: Cast::object($data, 'overdraftLimit') === [] ? null : Money::fromArray(Cast::object($data, 'overdraftLimit')),
-            overdraftUsed: Cast::object($data, 'overdraftUsed') === [] ? null : Money::fromArray(Cast::object($data, 'overdraftUsed')),
+            overdraftAvailable: self::money($overdraft, 'available') ?? self::money($data, 'overdraftAvailable'),
+            overdraftLimit: self::money($overdraft, 'limit') ?? self::money($data, 'overdraftLimit'),
+            overdraftUsed: self::money($overdraft, 'used') ?? self::money($data, 'overdraftUsed'),
             overdraftAvailableByCurrency: $overdraftAvailableByCurrency,
         );
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private static function money(array $data, string $key): ?Money
+    {
+        $value = Cast::object($data, $key);
+
+        return $value === [] ? null : Money::fromArray($value);
     }
 }

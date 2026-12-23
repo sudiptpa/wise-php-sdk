@@ -21,11 +21,13 @@ final readonly class Address implements Hydratable
 
     public static function fromArray(array $data): static
     {
+        $details = Cast::object($data, 'details');
+
         return new self(
             id: Cast::int($data, 'id', 0) ?? 0,
-            profileId: Cast::int($data, 'profileId'),
-            country: Cast::string($data, 'country'),
-            details: Cast::object($data, 'details'),
+            profileId: Cast::int($data, 'profile') ?? Cast::int($data, 'profileId'),
+            country: Cast::string($details, 'country') ?? Cast::string($data, 'country'),
+            details: $details,
         );
     }
 }
