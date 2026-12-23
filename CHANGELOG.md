@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- `transfer()->list()` with `ListTransfersRequest` filters, and `transfer()->cancel()`.
+- Extra `Transfer` fields: type, reference, source and target amounts, rate, created time, customer transaction id and active issues flag.
+- `WebhookSignatureVerifier` for the RSA signature Wise sends in `X-Signature-SHA256`, with `sandbox()` and `production()` key presets and support for several keys during rotation.
+- `CreateWebhookSubscriptionRequest::for()` builds the documented `trigger_on` and `delivery` body.
+- `WebhookEvent` now reads the subscription id, schema version, resource, profile and account ids, states, `occurred_at` and the schema 4.1.0 `type`. New `sentAtTimestamp()` helper for replay checks.
+- `ext-openssl` is now a required extension.
+
+### Fixed
+- `quote()->get()` and `quote()->update()` accept UUID quote ids.
+- `balance()->capacity()` and `bankAccountDetails()->listOrders()` send the `currency` query Wise requires.
+- Webhook subscription ids are strings (UUIDs), not integers.
+- `examples/handle_webhook.php` used headers Wise does not send. It now uses `X-Delivery-Id` and `X-Test-Notification`.
+
+### Deprecated
+- `WebhookVerifier` (HMAC). Wise signs with RSA, so use `WebhookSignatureVerifier`.
+
 ## [0.1.0] - 2026-02-23
 - Initial production-ready SDK scaffold.
 - Transport-agnostic architecture with rich immutable models.

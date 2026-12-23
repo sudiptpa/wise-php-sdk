@@ -13,7 +13,7 @@ Auth labels in this file:
 |---|---|---|---|---|---|
 | `quote()->createUnauthenticated()` | `POST` | `/v3/quotes` | none | `CreateUnauthenticatedQuoteRequest` | `Quote` |
 | `quote()->createAuthenticated()` | `POST` | `/v3/profiles/{profileId}/quotes` | token/oauth2 | `CreateAuthenticatedQuoteRequest` | `Quote` |
-| `quote()->get()` | `GET` | `/v3/profiles/{profileId}/quotes/{quoteId}` | token/oauth2 | - | `Quote` |
+| `quote()->get()` | `GET` | `/v3/profiles/{profileId}/quotes/{quoteId}` (UUID id) | token/oauth2 | - | `Quote` |
 | `quote()->update()` | `PATCH` | `/v3/profiles/{profileId}/quotes/{quoteId}` | token/oauth2 | `UpdateQuoteRequest` | `Quote` |
 
 ## Recipient Account
@@ -30,6 +30,8 @@ Auth labels in this file:
 |---|---|---|---|---|---|
 | `transfer()->create()` | `POST` | `/v1/transfers` | token/oauth2 | `CreateTransferRequest` | `Transfer` |
 | `transfer()->get()` | `GET` | `/v1/transfers/{transferId}` | token/oauth2 | - | `Transfer` |
+| `transfer()->list()` | `GET` | `/v1/transfers` | token/oauth2 | `ListTransfersRequest` | `TransferCollection` |
+| `transfer()->cancel()` | `PUT` | `/v1/transfers/{transferId}/cancel` | token/oauth2 | - | `Transfer` |
 | `transfer()->requirements()` | `POST` | `/v1/transfer-requirements` | token/oauth2 | `TransferRequirementsRequest` | `TransferRequirements` |
 
 ## Payment / Funding
@@ -44,6 +46,8 @@ Notes:
 - Personal-token users should expect to complete funding in Wise web or mobile unless Wise has confirmed otherwise for their account.
 
 ## Webhook
+
+Subscriptions are created with `CreateWebhookSubscriptionRequest::for($name, $triggerOn, $url)`. Wise calls the URL when the subscription is created and expects a 2xx reply. Subscription ids are UUID strings. Verify deliveries with `WebhookSignatureVerifier` (RSA, `X-Signature-SHA256`).
 
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
@@ -110,7 +114,7 @@ Supported filters in `ListActivitiesRequest`:
 | `balance()->get()` | `GET` | `/v4/profiles/{profileId}/balances/{balanceId}` | token/oauth2 | - | `Balance` |
 | `balance()->close()` | `DELETE` | `/v4/profiles/{profileId}/balances/{balanceId}` | token/oauth2 | - | `Balance` |
 | `balance()->move()` | `POST` | `/v2/profiles/{profileId}/balance-movements` | token/oauth2 | `CreateBalanceMovementRequest` | `BalanceMovement` |
-| `balance()->capacity()` | `GET` | `/v1/profiles/{profileId}/balance-capacity` | token/oauth2 | - | `BalanceCapacity` |
+| `balance()->capacity()` | `GET` | `/v1/profiles/{profileId}/balance-capacity` | token/oauth2 | `currency` query |  `BalanceCapacity` |
 | `balance()->addExcessMoneyAccount()` | `POST` | `/v1/profiles/{profileId}/excess-money-account` | token/oauth2 | `AddExcessMoneyAccountRequest` | `ExcessMoneyAccount` |
 | `balance()->totalFunds()` | `GET` | `/v1/profiles/{profileId}/total-funds/{currency}` | token/oauth2 | - | `TotalFunds` |
 
@@ -133,7 +137,7 @@ Supported filters in `ListActivitiesRequest`:
 | `bankAccountDetails()->createOrder()` | `POST` | `/v1/profiles/{profileId}/account-details-orders` | token/oauth2 | `CreateDetailsOrderRequest` | `BankAccountDetailsOrder` |
 | `bankAccountDetails()->createBankDetails()` | `POST` | `/v3/profiles/{profileId}/bank-details` | token/oauth2 | `CreateBankDetailsRequest` | `BankAccountDetail` |
 | `bankAccountDetails()->list()` | `GET` | `/v1/profiles/{profileId}/account-details` | token/oauth2 | - | `BankAccountDetailsCollection` |
-| `bankAccountDetails()->listOrders()` | `GET` | `/v3/profiles/{profileId}/account-details-orders` | token/oauth2 | - | `BankAccountDetailsOrderCollection` |
+| `bankAccountDetails()->listOrders()` | `GET` | `/v3/profiles/{profileId}/account-details-orders` | token/oauth2 | `currency` query | `BankAccountDetailsOrderCollection` |
 | `bankAccountDetails()->markPaymentReturn()` | `POST` | `/v1/profiles/{profileId}/account-details/payments/{paymentId}/returns` | token/oauth2 | `MarkPaymentReturnRequest` | `PaymentReturn` |
 
 ## User

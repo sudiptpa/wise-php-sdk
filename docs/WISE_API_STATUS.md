@@ -24,6 +24,8 @@ Status legend:
 | Recipient Account | `GET /v1/accounts/{accountId}` | Implemented | get |
 | Transfer | `POST /v1/transfers` | Implemented | create |
 | Transfer | `GET /v1/transfers/{transferId}` | Implemented | get |
+| Transfer | `GET /v1/transfers` | Implemented | list with filters |
+| Transfer | `PUT /v1/transfers/{transferId}/cancel` | Implemented | cancel |
 | Transfer | `POST /v1/transfer-requirements` | Implemented | requirements |
 | Payment | `POST /v3/profiles/{profileId}/transfers/{transferId}/payments` | Implemented | fund transfer |
 | Webhook | `POST /v3/applications/{clientKey}/subscriptions` | Implemented | create app subscription |
