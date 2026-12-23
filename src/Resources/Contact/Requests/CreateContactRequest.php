@@ -26,7 +26,7 @@ final readonly class CreateContactRequest
     {
         return [
             'targetCurrency' => strtoupper($this->targetCurrency),
-            'rawIdentifier' => $this->rawIdentifier,
+            'identifier' => $this->rawIdentifier,
         ];
     }
 }

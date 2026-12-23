@@ -322,7 +322,7 @@ final class EndpointContractTest extends TestCase
         $client->address()->list(123);
         self::assertSame('GET', $transport->requests()[1]->getMethod());
         self::assertSame('/v1/addresses', $transport->requests()[1]->getUri()->getPath());
-        self::assertStringContainsString('profileId=123', $transport->requests()[1]->getUri()->getQuery());
+        self::assertStringContainsString('profile=123', $transport->requests()[1]->getUri()->getQuery());
 
         $client->address()->get(7001);
         self::assertSame('GET', $transport->requests()[2]->getMethod());

@@ -109,10 +109,16 @@ final class RequestValidationTest extends TestCase
         new AddExcessMoneyAccountRequest([]);
     }
 
-    public function test_list_rates_request_requires_source_and_target_together(): void
+    public function test_list_rates_request_requires_a_pair_for_history(): void
     {
         $this->expectException(ValidationException::class);
-        new ListRatesRequest(source: 'USD');
+        new ListRatesRequest(source: 'USD', group: 'day');
+    }
+
+    public function test_list_rates_request_allows_a_single_currency(): void
+    {
+        self::assertSame(['source' => 'USD'], (new ListRatesRequest(source: 'usd'))->toQuery());
+        self::assertSame(['target' => 'EUR'], (new ListRatesRequest(target: 'eur'))->toQuery());
     }
 
     public function test_list_rates_request_rejects_invalid_group(): void

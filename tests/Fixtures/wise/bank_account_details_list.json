@@ -1,7 +1,22 @@
 [
   {
     "id": 9901,
-    "currency": "EUR",
-    "accountNumber": "12345678"
+    "currency": {"code": "EUR", "name": "Euro"},
+    "balanceId": 4401,
+    "title": "Euro account details",
+    "subtitle": "Receive EUR with a Belgian IBAN",
+    "status": "ACTIVE",
+    "deprecated": false,
+    "migrated": false
+  },
+  {
+    "id": null,
+    "currency": {"code": "AUD", "name": "Australian dollar"},
+    "balanceId": null,
+    "title": "Australian dollar account details",
+    "subtitle": "Available on request",
+    "status": "AVAILABLE",
+    "deprecated": false,
+    "migrated": false
   }
 ]

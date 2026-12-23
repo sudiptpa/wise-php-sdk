@@ -14,9 +14,11 @@ final readonly class BankAccountDetail implements Hydratable
 
     public static function fromArray(array $data): static
     {
+        $currency = $data['currency'] ?? null;
+
         return new self(
             id: Cast::int($data, 'id'),
-            currency: Cast::string($data, 'currency'),
+            currency: is_array($currency) ? Cast::string($currency, 'code') : Cast::string($data, 'currency'),
             raw: $data,
         );
     }

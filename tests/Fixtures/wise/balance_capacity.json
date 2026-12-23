@@ -1,4 +1,4 @@
 {
-  "available": true,
-  "availableCurrencies": ["EUR", "USD"]
+  "hasLimit": true,
+  "depositLimit": {"amount": 5000.0, "currency": "GBP"}
 }

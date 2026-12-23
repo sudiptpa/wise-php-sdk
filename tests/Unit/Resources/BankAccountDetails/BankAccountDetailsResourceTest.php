@@ -17,12 +17,13 @@ final class BankAccountDetailsResourceTest extends TestCase
     public function test_bank_account_details_operations(): void
     {
         $order = file_get_contents(__DIR__.'/../../../Fixtures/wise/bank_account_details_order.json');
+        $created = file_get_contents(__DIR__.'/../../../Fixtures/wise/bank_account_details_order_created.json');
         $detail = file_get_contents(__DIR__.'/../../../Fixtures/wise/bank_account_detail.json');
         $detailsList = file_get_contents(__DIR__.'/../../../Fixtures/wise/bank_account_details_list.json');
         $paymentReturn = file_get_contents(__DIR__.'/../../../Fixtures/wise/payment_return.json');
 
         $transport = new FakeTransport([
-            Psr7Factory::response(200, (string) $order),
+            Psr7Factory::response(200, (string) $created),
             Psr7Factory::response(200, (string) $detail),
             Psr7Factory::response(200, (string) $detailsList),
             Psr7Factory::response(200, '['.(string) $order.']'),
@@ -31,7 +32,9 @@ final class BankAccountDetailsResourceTest extends TestCase
         $client = TestClientFactory::make($transport);
 
         $createdOrder = $client->bankAccountDetails()->createOrder(123, new CreateDetailsOrderRequest(['currency' => 'EUR']));
-        self::assertSame(8801, $createdOrder->id);
+        self::assertNull($createdOrder->id);
+        self::assertSame('PENDING_USER', $createdOrder->status);
+        self::assertSame('USD', $createdOrder->currency);
         self::assertSame('/v1/profiles/123/account-details-orders', $transport->requests()[0]->getUri()->getPath());
 
         $createdDetails = $client->bankAccountDetails()->createBankDetails(123, new CreateBankDetailsRequest(['currency' => 'EUR']));
@@ -39,11 +42,17 @@ final class BankAccountDetailsResourceTest extends TestCase
         self::assertSame('/v3/profiles/123/bank-details', $transport->requests()[1]->getUri()->getPath());
 
         $details = $client->bankAccountDetails()->list(123);
-        self::assertCount(1, $details->all());
+        self::assertCount(2, $details->all());
+        self::assertSame('EUR', $details->all()[0]->currency);
+        self::assertSame(9901, $details->all()[0]->id);
+        self::assertNull($details->all()[1]->id);
+        self::assertSame('AUD', $details->all()[1]->currency);
         self::assertSame('/v1/profiles/123/account-details', $transport->requests()[2]->getUri()->getPath());
 
         $orders = $client->bankAccountDetails()->listOrders(123);
         self::assertCount(1, $orders->all());
+        self::assertSame('4f1d2c3b-5a6e-4f70-8a91-0b2c3d4e5f60', $orders->all()[0]->id);
+        self::assertSame(4401, $orders->all()[0]->balanceId);
         self::assertSame('/v3/profiles/123/account-details-orders', $transport->requests()[3]->getUri()->getPath());
 
         $returned = $client->bankAccountDetails()->markPaymentReturn(123, 654, new MarkPaymentReturnRequest(['reason' => 'TEST']));

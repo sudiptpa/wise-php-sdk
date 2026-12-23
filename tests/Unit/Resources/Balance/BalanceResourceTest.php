@@ -69,7 +69,10 @@ final class BalanceResourceTest extends TestCase
         self::assertSame('/v2/profiles/123/balance-movements', $transport->requests()[0]->getUri()->getPath());
 
         $resultCapacity = $client->balance()->capacity(123);
-        self::assertTrue($resultCapacity->supports('EUR'));
+        self::assertTrue($resultCapacity->hasLimit);
+        self::assertNotNull($resultCapacity->depositLimit);
+        self::assertSame(5000.0, $resultCapacity->depositLimit->value);
+        self::assertSame('GBP', $resultCapacity->depositLimit->currency);
         self::assertSame('/v1/profiles/123/balance-capacity', $transport->requests()[1]->getUri()->getPath());
 
         $resultExcess = $client->balance()->addExcessMoneyAccount(123, new AddExcessMoneyAccountRequest(['accountId' => 2001]));
@@ -79,6 +82,10 @@ final class BalanceResourceTest extends TestCase
         $resultTotalFunds = $client->balance()->totalFunds(123, 'usd');
         self::assertSame(1000.0, $resultTotalFunds->totalWorth->value);
         self::assertSame('USD', $resultTotalFunds->totalWorth->currency);
+        self::assertSame(50.0, $resultTotalFunds->overdraftAvailable?->value);
+        self::assertSame(100.0, $resultTotalFunds->overdraftLimit?->value);
+        self::assertSame(10.0, $resultTotalFunds->overdraftUsed?->value);
+        self::assertCount(1, $resultTotalFunds->overdraftAvailableByCurrency);
         self::assertSame('/v1/profiles/123/total-funds/USD', $transport->requests()[3]->getUri()->getPath());
     }
 

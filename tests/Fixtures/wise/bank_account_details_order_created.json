@@ -1,0 +1,7 @@
+{
+  "status": "PENDING_USER",
+  "currency": "USD",
+  "requirements": [
+    {"type": "VERIFICATION", "status": "PENDING_USER"}
+  ]
+}
