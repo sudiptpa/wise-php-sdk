@@ -7,6 +7,7 @@ namespace Sujip\Wise\Resources\BankAccountDetails;
 use Sujip\Wise\Exceptions\ValidationException;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsCollection;
 use Sujip\Wise\Resources\BankAccountDetails\Collections\BankAccountDetailsOrderCollection;
+use Sujip\Wise\Resources\BankAccountDetails\Models\AccountDetails;
 use Sujip\Wise\Resources\BankAccountDetails\Models\BankAccountDetail;
 use Sujip\Wise\Resources\BankAccountDetails\Models\BankAccountDetailsOrder;
 use Sujip\Wise\Resources\BankAccountDetails\Models\PaymentReturn;
@@ -42,6 +43,16 @@ final class BankAccountDetailsResource extends Resource
         }
 
         return new BankAccountDetailsCollection($items);
+    }
+
+    /**
+     * Fetches one set of account details by id. Wise supports GB, US and BE here and answers 404 for other countries.
+     */
+    public function get(int $accountDetailsId): AccountDetails
+    {
+        $payload = $this->client->request('GET', "/2026Q4/balances/account-details/{$accountDetailsId}");
+
+        return AccountDetails::fromArray($payload);
     }
 
     /**

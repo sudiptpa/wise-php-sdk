@@ -69,4 +69,20 @@ final class BankAccountDetailsResourceTest extends TestCase
         $this->expectException(\Sujip\Wise\Exceptions\ValidationException::class);
         $client->bankAccountDetails()->listOrders(123, 'euro');
     }
+
+    public function test_gets_account_details_by_id(): void
+    {
+        $fixture = file_get_contents(__DIR__.'/../../../Fixtures/wise/account_details_gb.json');
+        $transport = new FakeTransport([Psr7Factory::response(200, (string) $fixture)]);
+        $client = TestClientFactory::make($transport);
+
+        $details = $client->bankAccountDetails()->get(12345678);
+
+        self::assertSame(12345678, $details->id);
+        self::assertSame('GB', $details->country);
+        self::assertTrue($details->isActive());
+        self::assertSame('000000', $details->accountIdentification['gbAccountIdentification']['sortCode']);
+        self::assertSame('GET', $transport->lastRequest()->getMethod());
+        self::assertSame('/2026Q4/balances/account-details/12345678', $transport->lastRequest()->getUri()->getPath());
+    }
 }

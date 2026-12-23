@@ -48,6 +48,7 @@ Status legend:
 | Balance Statement | `GET /v1/profiles/{profileId}/balance-statements/{balanceId}/statement.json` | Implemented | statement export in json |
 | Bank Account Details | `POST /v1/profiles/{profileId}/account-details-orders` | Implemented | create account details order |
 | Bank Account Details | `POST /v3/profiles/{profileId}/bank-details` | Implemented | create bank details |
+| Bank Account Details | `GET /2026Q4/balances/account-details/{id}` | Implemented | get by id (GB, US, BE only) |
 | Bank Account Details | `GET /v1/profiles/{profileId}/account-details` | Implemented | list account details |
 | Bank Account Details | `GET /v3/profiles/{profileId}/account-details-orders` | Implemented | list orders |
 | Bank Account Details | `POST /v1/profiles/{profileId}/account-details/payments/{paymentId}/returns` | Implemented | mark payment return |

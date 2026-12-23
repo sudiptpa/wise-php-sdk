@@ -53,6 +53,7 @@ final class EndpointPathAllowlistTest extends TestCase
             'DELETE /v3/applications/{$clientKey}/subscriptions/{$subscriptionId}',
             'DELETE /v3/profiles/{$profileId}/subscriptions/{$subscriptionId}',
             'DELETE /v4/profiles/{$profileId}/balances/{$balanceId}',
+            'GET /2026Q4/balances/account-details/{$accountDetailsId}',
             'GET /v1/accounts',
             'GET /v1/accounts/{$accountId}',
             'GET /v1/address-requirements',

@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - `WebhookSignatureVerifier` for the RSA signature Wise sends in `X-Signature-SHA256`, with `sandbox()` and `production()` key presets and support for several keys during rotation.
 - `CreateWebhookSubscriptionRequest::for()` builds the documented `trigger_on` and `delivery` body.
 - `WebhookEvent` now reads the subscription id, schema version, resource, profile and account ids, states, `occurred_at` and the schema 4.1.0 `type`. New `sentAtTimestamp()` helper for replay checks.
+- `bankAccountDetails()->get()` returns one set of account details by id. Wise supports GB, US and BE for this call.
 - `ext-openssl` is now a required extension.
 
 ### Fixed

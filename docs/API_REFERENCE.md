@@ -136,6 +136,7 @@ Supported filters in `ListActivitiesRequest`:
 |---|---|---|---|---|---|
 | `bankAccountDetails()->createOrder()` | `POST` | `/v1/profiles/{profileId}/account-details-orders` | token/oauth2 | `CreateDetailsOrderRequest` | `BankAccountDetailsOrder` |
 | `bankAccountDetails()->createBankDetails()` | `POST` | `/v3/profiles/{profileId}/bank-details` | token/oauth2 | `CreateBankDetailsRequest` | `BankAccountDetail` |
+| `bankAccountDetails()->get()` | `GET` | `/2026Q4/balances/account-details/{id}` (GB, US, BE only) | token/oauth2 | - | `AccountDetails` |
 | `bankAccountDetails()->list()` | `GET` | `/v1/profiles/{profileId}/account-details` | token/oauth2 | - | `BankAccountDetailsCollection` |
 | `bankAccountDetails()->listOrders()` | `GET` | `/v3/profiles/{profileId}/account-details-orders` | token/oauth2 | `currency` query | `BankAccountDetailsOrderCollection` |
 | `bankAccountDetails()->markPaymentReturn()` | `POST` | `/v1/profiles/{profileId}/account-details/payments/{paymentId}/returns` | token/oauth2 | `MarkPaymentReturnRequest` | `PaymentReturn` |
