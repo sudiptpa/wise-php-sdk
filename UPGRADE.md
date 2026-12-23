@@ -1,6 +1,8 @@
 # Upgrade Guide
 
 ## 0.1 to 0.2
+- `userTokens()->create()` now sends the client id and secret as a Basic `Authorization` header and leaves the secret out of the form body. No change is needed in your code.
+- Replace `CreateUserTokenRequest::registrationCode()` with `registrationCodeForEmail()`. Wise rejects the registration code grant without the user's email.
 - `ext-openssl` is now required.
 - Replace `WebhookVerifier` with `WebhookSignatureVerifier::sandbox()` or `::production()`. The old HMAC check never matched Wise deliveries.
 - `WebhookSubscription::$id` is now a string. Subscription id arguments accept `int|string`.

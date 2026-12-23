@@ -156,7 +156,7 @@ Supported filters in `ListActivitiesRequest`:
 
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
-| `userTokens()->create()` | `POST` | `/oauth/token` | none | `CreateUserTokenRequest` | `UserToken` |
+| `userTokens()->create()` | `POST` | `/oauth/token` | client id and secret (Basic) | `CreateUserTokenRequest` | `UserToken` |
 
 Notes:
 - This endpoint exchanges OAuth-related grant payloads.

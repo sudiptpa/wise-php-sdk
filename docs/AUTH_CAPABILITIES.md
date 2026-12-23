@@ -51,7 +51,8 @@ Important limits:
 | Create transfer drafts | Yes | Yes |
 | Fund transfers through API | UK/EEA: no. Other profiles: check with Wise | Yes, partner setup required |
 | Manage other Wise customer accounts | No | Yes, partner setup required |
-| Exchange OAuth tokens with `/oauth/token` | No | Yes, app credentials required |
+| Balance statements through the API | Only for accounts in the US, Canada, Australia, New Zealand, Singapore and Malaysia | Check with Wise |
+| Exchange OAuth tokens with `/oauth/token` | No | Yes, app credentials required (Wise issues them to partners) |
 | Application-level subscriptions | No | Yes, partner setup required |
 
 ## How To Read The SDK Docs

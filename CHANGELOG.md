@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- `ClientCredentialsTokenProvider` gets a client credentials token and renews it shortly before it expires.
+- `CreateUserTokenRequest::clientCredentials()` and `registrationCodeForEmail()`.
+- `UserToken` now has `expiresAt`, `refreshTokenExpiresIn`, `refreshTokenExpiresAt`, `scope` and `createdAt`, and an `accessTokenExpiry()` helper.
 - `transfer()->list()` with `ListTransfersRequest` filters, and `transfer()->cancel()`.
 - Extra `Transfer` fields: type, reference, source and target amounts, rate, created time, customer transaction id and active issues flag.
 - `WebhookSignatureVerifier` for the RSA signature Wise sends in `X-Signature-SHA256`, with `sandbox()` and `production()` key presets and support for several keys during rotation.
@@ -14,12 +17,15 @@ All notable changes to this project will be documented in this file.
 - `ext-openssl` is now a required extension.
 
 ### Fixed
+- `POST /oauth/token` sends the client id and secret as HTTP Basic auth, as Wise requires. The secret is no longer in the form body, and each grant sends only its documented fields.
+- OAuth errors use `error_description` as the exception message.
 - `quote()->get()` and `quote()->update()` accept UUID quote ids.
 - `balance()->capacity()` and `bankAccountDetails()->listOrders()` send the `currency` query Wise requires.
 - Webhook subscription ids are strings (UUIDs), not integers.
 - `examples/handle_webhook.php` used headers Wise does not send. It now uses `X-Delivery-Id` and `X-Test-Notification`.
 
 ### Deprecated
+- `CreateUserTokenRequest::registrationCode()`. Wise requires the user's email for this grant, so use `registrationCodeForEmail()`.
 - `WebhookVerifier` (HMAC). Wise signs with RSA, so use `WebhookSignatureVerifier`.
 
 ## [0.1.0] - 2026-02-23

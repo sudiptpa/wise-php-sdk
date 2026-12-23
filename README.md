@@ -105,7 +105,42 @@ Notes:
 - If you only need self-account automation, start with personal token support.
 - If you need delegated account access or API funding flows, plan for OAuth2.
 
-If you rotate OAuth2 tokens, provide your own token provider:
+For application-level calls (for example application webhooks), Wise issues a client credentials token that lasts 12 hours. `ClientCredentialsTokenProvider` gets it and renews it before it expires:
+```php
+use Sujip\Wise\Auth\AuthMode;
+use Sujip\Wise\Auth\ClientCredentialsTokenProvider;
+use Sujip\Wise\Config\ClientConfig;
+use Sujip\Wise\Wise;
+
+// This client only sends the token request, so it needs no access token.
+$tokenClient = Wise::client(
+    new ClientConfig(authMode: AuthMode::OAuth2, baseUrl: ClientConfig::SANDBOX_BASE_URL),
+    $transport,
+    $requestFactory,
+    $streamFactory,
+);
+
+$config = new ClientConfig(
+    authMode: AuthMode::OAuth2,
+    accessTokenProvider: new ClientCredentialsTokenProvider($tokenClient, $clientId, $clientSecret),
+    baseUrl: ClientConfig::SANDBOX_BASE_URL,
+);
+$wise = Wise::client($config, $transport, $requestFactory, $streamFactory);
+```
+
+The token is kept in memory for the life of the provider. Store it yourself if several processes need to share it.
+
+To exchange other grants, build a `CreateUserTokenRequest` and call `userTokens()->create()`. Wise takes the client id and secret as HTTP Basic auth, and the SDK sends them that way:
+```php
+use Sujip\Wise\Resources\UserTokens\Requests\CreateUserTokenRequest;
+
+$token = $wise->userTokens()->create(
+    CreateUserTokenRequest::authorizationCode($clientId, $clientSecret, $code, $redirectUri)
+);
+// Also: clientCredentials(), refreshToken(), registrationCodeForEmail()
+```
+
+If you rotate OAuth2 tokens in another way, provide your own token provider:
 ```php
 use Sujip\Wise\Auth\AuthMode;
 use Sujip\Wise\Config\ClientConfig;
