@@ -85,4 +85,29 @@ final class BankAccountDetailsResourceTest extends TestCase
         self::assertSame('GET', $transport->lastRequest()->getMethod());
         self::assertSame('/2026Q4/balances/account-details/12345678', $transport->lastRequest()->getUri()->getPath());
     }
+
+    public function test_gets_us_account_details(): void
+    {
+        $fixture = file_get_contents(__DIR__.'/../../../Fixtures/wise/account_details_us.json');
+        $client = TestClientFactory::make(new FakeTransport([Psr7Factory::response(200, (string) $fixture)]));
+
+        $details = $client->bankAccountDetails()->get(12345679);
+
+        self::assertSame('US', $details->country);
+        self::assertSame(['usAccountIdentification'], array_keys($details->accountIdentification));
+        self::assertSame('000000000', $details->accountIdentification['usAccountIdentification']['routingNumber']);
+        self::assertSame('NY', $details->accountIdentification['usAccountIdentification']['institutionAddress']['countrySubDivision']);
+    }
+
+    public function test_gets_be_account_details(): void
+    {
+        $fixture = file_get_contents(__DIR__.'/../../../Fixtures/wise/account_details_be.json');
+        $client = TestClientFactory::make(new FakeTransport([Psr7Factory::response(200, (string) $fixture)]));
+
+        $details = $client->bankAccountDetails()->get(12345680);
+
+        self::assertSame('BE', $details->country);
+        self::assertSame(['beAccountIdentification'], array_keys($details->accountIdentification));
+        self::assertSame('BE00000000000000', $details->accountIdentification['beAccountIdentification']['iban']);
+    }
 }

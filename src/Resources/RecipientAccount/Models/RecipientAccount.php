@@ -16,12 +16,12 @@ final readonly class RecipientAccount implements Hydratable
         public string $currency,
         public string $type,
         public BankDetails $details,
-        public ?ConfirmationOutcome $confirmationOutcome,
+        public ?ConfirmationResult $confirmations,
     ) {}
 
     public static function fromArray(array $data): static
     {
-        $outcomeData = Cast::object($data, 'confirmationOutcome');
+        $confirmationData = Cast::object($data, 'confirmations');
 
         return new self(
             id: Cast::int($data, 'id', 0) ?? 0,
@@ -30,7 +30,7 @@ final readonly class RecipientAccount implements Hydratable
             currency: Cast::string($data, 'currency', '') ?? '',
             type: Cast::string($data, 'type', '') ?? '',
             details: BankDetails::fromArray(Cast::object($data, 'details')),
-            confirmationOutcome: $outcomeData === [] ? null : ConfirmationOutcome::fromArray($outcomeData),
+            confirmations: $confirmationData === [] ? null : ConfirmationResult::fromArray($confirmationData),
         );
     }
 }

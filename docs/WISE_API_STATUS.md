@@ -20,12 +20,18 @@ Status legend:
 | Quote | `GET /v3/profiles/{profileId}/quotes/{quoteId}` | Implemented | get |
 | Quote | `PATCH /v3/profiles/{profileId}/quotes/{quoteId}` | Implemented | update |
 | Recipient Account | `POST /v1/accounts` | Implemented | create |
-| Recipient Account | `GET /v1/accounts` | Implemented | list |
+| Recipient Account | `GET /v1/accounts` | Implemented | list, optional currency filter |
+| Recipient Account | `GET /v2/accounts` | Implemented | paged search with filters, leaves out the profile's own balance accounts |
+| Recipient Account | `DELETE /v1/accounts/{accountId}` | Implemented | deactivate |
 | Recipient Account | `GET /v1/accounts/{accountId}` | Implemented | get |
+| Recipient Account | `POST /v1/accounts/{accountId}/quotes/{quoteId}/compatibility` | Implemented | check a recipient against a quote. Confirmation results are untested live, the sandbox returns none |
+| Recipient Account | `GET /v1/quotes/{quoteId}/account-requirements` | Implemented | fields needed for a route |
+| Recipient Account | `POST /v1/quotes/{quoteId}/account-requirements` | Implemented | refresh fields from values entered so far |
 | Transfer | `POST /v1/transfers` | Implemented | create |
 | Transfer | `GET /v1/transfers/{transferId}` | Implemented | get |
 | Transfer | `GET /v1/transfers` | Implemented | list with filters |
 | Transfer | `PUT /v1/transfers/{transferId}/cancel` | Implemented | cancel |
+| Transfer | `GET /v1/delivery-estimates/{transferId}` | Implemented | expected arrival time |
 | Transfer | `POST /v1/transfer-requirements` | Implemented | requirements |
 | Payment | `POST /v3/profiles/{profileId}/transfers/{transferId}/payments` | Implemented | fund transfer |
 | Webhook | `POST /v3/applications/{clientKey}/subscriptions` | Implemented | create app subscription |
@@ -60,6 +66,7 @@ Status legend:
 | Balance | `GET /v1/profiles/{profileId}/balance-capacity` | Implemented | capacity |
 | Balance | `POST /v1/profiles/{profileId}/excess-money-account` | Implemented | add excess money account |
 | Balance | `GET /v1/profiles/{profileId}/total-funds/{currency}` | Implemented | total funds |
+| Comparison | `GET /v4/comparisons` | Implemented | price and speed across providers |
 | Rate | `GET /v1/rates` | Implemented | list rates with optional filters |
 | User | `GET /v1/me` | Implemented | current user |
 | User | `GET /v1/users/{userId}` | Implemented | get user |
@@ -75,6 +82,7 @@ These resources are available in Wise's current API reference, but are intention
 
 | Resource | Status | Reason |
 |---|---|---|
+| Recipient confirmation acceptance (`PATCH /accounts/{accountId}/confirmations`) | Planned | the sandbox never creates a confirmation, so it cannot be tested yet |
 | 3D Secure Authentication | Planned | not in current payment-core SDK scope |
 | Additional Customer Verification | Planned | not in current payment-core SDK scope |
 | Batch Group | Planned | not in current payment-core SDK scope |

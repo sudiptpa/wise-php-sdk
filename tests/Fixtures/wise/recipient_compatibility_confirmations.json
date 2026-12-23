@@ -1,0 +1,22 @@
+{
+  "accountId": 705141544,
+  "quoteId": "0ca7bcb2-877b-4881-b614-9a90ddf1db51",
+  "confirmations": {
+    "acceptedOutcomes": false,
+    "acceptedAt": null,
+    "quoteId": "0ca7bcb2-877b-4881-b614-9a90ddf1db51",
+    "outcomes": [
+      {
+        "type": "NAME_MATCHING",
+        "outcome": "PARTIAL_FAILURE",
+        "timestamp": "2026-03-07T10:30:00Z",
+        "requiresCustomerAcceptance": true,
+        "fieldsChecked": ["name/fullName", "details/iban"],
+        "message": "The name is close to the one on the account.",
+        "resolvedName": "John Doe",
+        "providedName": "Jon Doe",
+        "recommendedUpdates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": 12345680,
+  "profileId": 87654321,
+  "state": "ACTIVE",
+  "accountHolderName": "Jane Doe",
+  "country": "BE",
+  "accountIdentification": {
+    "beAccountIdentification": {
+      "iban": "BE00000000000000",
+      "institutionAddress": {
+        "townName": "Brussels",
+        "country": "BE",
+        "addressLines": ["1 Example Street"],
+        "postCode": "1000"
+      },
+      "bic": "TESTBE1XXX",
+      "institutionName": "Example Bank"
+    }
+  }
+}

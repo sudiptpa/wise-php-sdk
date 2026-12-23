@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- `recipientAccount()->requirements()` and `refreshRequirements()` return the recipient account types and fields Wise requires for a quote, and the fields that appear once earlier values are known (for example `address.state` after `address.country` is `US`).
+- `recipientAccount()->search()` lists recipients a page at a time with `currency`, `types`, `ownedByCustomer`, `size` and `seekPosition` filters. `recipientAccount()->deactivate()` deactivates a recipient. `recipientAccount()->list()` takes an optional `currency`.
+- `transfer()->deliveryEstimate()` returns the time Wise expects a transfer to arrive, with an optional `timezone` for the formatted text.
+- `comparison()->get()` compares price and delivery speed across providers for a route. Build the query with `CompareProvidersRequest::forSendAmount()` or `forRecipientGetsAmount()`. Provider types are `bank`, `moneyTransferProvider` and `travelMoney`, written as Wise accepts them.
+- `recipientAccount()->checkCompatibility()` checks a recipient against a quote before a transfer is created, and returns any bank verification result in `ConfirmationResult`. The verification part is built from the Wise docs and is not tested against a live response, because the sandbox does not return one.
 - `ClientCredentialsTokenProvider` gets a client credentials token and renews it shortly before it expires.
 - `CreateUserTokenRequest::clientCredentials()` and `registrationCodeForEmail()`.
 - `UserToken` now has `expiresAt`, `refreshTokenExpiresIn`, `refreshTokenExpiresAt`, `scope` and `createdAt`, and an `accessTokenExpiry()` helper.
@@ -15,6 +20,9 @@ All notable changes to this project will be documented in this file.
 - `WebhookEvent` now reads the subscription id, schema version, resource, profile and account ids, states, `occurred_at` and the schema 4.1.0 `type`. New `sentAtTimestamp()` helper for replay checks.
 - `bankAccountDetails()->get()` returns one set of account details by id. Wise supports GB, US and BE for this call.
 - `ext-openssl` is now a required extension.
+
+### Changed
+- `RecipientAccount::$confirmationOutcome` is replaced by `RecipientAccount::$confirmations`, a `ConfirmationResult` that matches the `confirmations` object Wise returns. The old property read a key Wise never sends, so it was always null. `ConfirmationOutcome` is removed.
 
 ### Fixed
 - `POST /oauth/token` sends the client id and secret as HTTP Basic auth, as Wise requires. The secret is no longer in the form body, and each grant sends only its documented fields.

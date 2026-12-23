@@ -21,8 +21,13 @@ Auth labels in this file:
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
 | `recipientAccount()->create()` | `POST` | `/v1/accounts` | token/oauth2 | `CreateRecipientAccountRequest` | `RecipientAccount` |
-| `recipientAccount()->list()` | `GET` | `/v1/accounts` | token/oauth2 | optional `profile` query | `RecipientAccountCollection` |
+| `recipientAccount()->list()` | `GET` | `/v1/accounts` | token/oauth2 | optional `profile` and `currency` | `RecipientAccountCollection` |
+| `recipientAccount()->search()` | `GET` | `/v2/accounts` | token/oauth2 | optional `profileId`, `currency`, `types`, `ownedByCustomer`, `size`, `seekPosition` | `RecipientListPage` |
+| `recipientAccount()->deactivate()` | `DELETE` | `/v1/accounts/{accountId}` | token/oauth2 | - | `void` |
 | `recipientAccount()->get()` | `GET` | `/v1/accounts/{accountId}` | token/oauth2 | - | `RecipientAccount` |
+| `recipientAccount()->checkCompatibility()` | `POST` | `/v1/accounts/{accountId}/quotes/{quoteId}/compatibility` | token/oauth2 | - | `RecipientCompatibility` |
+| `recipientAccount()->requirements()` | `GET` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | optional `originatorLegalEntityType`, `addressRequired` | `AccountRequirementCollection` |
+| `recipientAccount()->refreshRequirements()` | `POST` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | `RefreshAccountRequirementsRequest` | `AccountRequirementCollection` |
 
 ## Transfer
 
@@ -32,6 +37,7 @@ Auth labels in this file:
 | `transfer()->get()` | `GET` | `/v1/transfers/{transferId}` | token/oauth2 | - | `Transfer` |
 | `transfer()->list()` | `GET` | `/v1/transfers` | token/oauth2 | `ListTransfersRequest` | `TransferCollection` |
 | `transfer()->cancel()` | `PUT` | `/v1/transfers/{transferId}/cancel` | token/oauth2 | - | `Transfer` |
+| `transfer()->deliveryEstimate()` | `GET` | `/v1/delivery-estimates/{transferId}` | token/oauth2 | optional `timezone` | `TransferDeliveryEstimate` |
 | `transfer()->requirements()` | `POST` | `/v1/transfer-requirements` | token/oauth2 | `TransferRequirementsRequest` | `TransferRequirements` |
 
 ## Payment / Funding
@@ -122,6 +128,7 @@ Supported filters in `ListActivitiesRequest`:
 
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
+| `comparison()->get()` | `GET` | `/v4/comparisons` | token/oauth2 | `CompareProvidersRequest` | `ProviderComparison` |
 | `rate()->list()` | `GET` | `/v1/rates` | token/oauth2 | optional `ListRatesRequest` query | `RateCollection` |
 
 ## Balance Statement

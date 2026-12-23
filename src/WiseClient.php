@@ -21,6 +21,7 @@ use Sujip\Wise\Resources\Address\AddressResource;
 use Sujip\Wise\Resources\Balance\BalanceResource;
 use Sujip\Wise\Resources\BalanceStatement\BalanceStatementResource;
 use Sujip\Wise\Resources\BankAccountDetails\BankAccountDetailsResource;
+use Sujip\Wise\Resources\Comparison\ComparisonResource;
 use Sujip\Wise\Resources\Contact\ContactResource;
 use Sujip\Wise\Resources\Currencies\CurrenciesResource;
 use Sujip\Wise\Resources\Payment\PaymentResource;
@@ -91,6 +92,11 @@ final readonly class WiseClient
     public function balance(): BalanceResource
     {
         return new BalanceResource($this);
+    }
+
+    public function comparison(): ComparisonResource
+    {
+        return new ComparisonResource($this);
     }
 
     public function rate(): RateResource

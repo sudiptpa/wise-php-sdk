@@ -7,15 +7,15 @@ namespace Sujip\Wise\Resources\RecipientAccount\Models;
 use Sujip\Wise\Contracts\Hydratable;
 use Sujip\Wise\Hydration\Cast;
 
-final readonly class ConfirmationOutcome implements Hydratable
+final readonly class AllowedValue implements Hydratable
 {
-    public function __construct(public ?string $type, public ?string $description) {}
+    public function __construct(public string $key, public string $name) {}
 
     public static function fromArray(array $data): static
     {
         return new self(
-            type: Cast::string($data, 'type'),
-            description: Cast::string($data, 'description'),
+            key: Cast::string($data, 'key', '') ?? '',
+            name: Cast::string($data, 'name', '') ?? '',
         );
     }
 }
