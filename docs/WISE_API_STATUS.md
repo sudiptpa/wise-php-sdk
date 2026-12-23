@@ -65,6 +65,7 @@ Status legend:
 | Balance | `GET /v1/profiles/{profileId}/balance-capacity` | Implemented | capacity |
 | Balance | `POST /v1/profiles/{profileId}/excess-money-account` | Implemented | add excess money account |
 | Balance | `GET /v1/profiles/{profileId}/total-funds/{currency}` | Implemented | total funds |
+| Comparison | `GET /v4/comparisons` | Implemented | price and speed across providers |
 | Rate | `GET /v1/rates` | Implemented | list rates with optional filters |
 | User | `GET /v1/me` | Implemented | current user |
 | User | `GET /v1/users/{userId}` | Implemented | get user |

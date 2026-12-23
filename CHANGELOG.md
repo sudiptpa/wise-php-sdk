@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - `recipientAccount()->requirements()` and `refreshRequirements()` return the recipient account types and fields Wise requires for a quote, and the fields that appear once earlier values are known (for example `address.state` after `address.country` is `US`).
 - `recipientAccount()->search()` lists recipients a page at a time with `currency`, `types`, `ownedByCustomer`, `size` and `seekPosition` filters. `recipientAccount()->deactivate()` deactivates a recipient. `recipientAccount()->list()` takes an optional `currency`.
 - `transfer()->deliveryEstimate()` returns the time Wise expects a transfer to arrive, with an optional `timezone` for the formatted text.
+- `comparison()->get()` compares price and delivery speed across providers for a route. Build the query with `CompareProvidersRequest::forSendAmount()` or `forRecipientGetsAmount()`. Provider types are `bank`, `moneyTransferProvider` and `travelMoney`, written as Wise accepts them.
 - `ClientCredentialsTokenProvider` gets a client credentials token and renews it shortly before it expires.
 - `CreateUserTokenRequest::clientCredentials()` and `registrationCodeForEmail()`.
 - `UserToken` now has `expiresAt`, `refreshTokenExpiresIn`, `refreshTokenExpiresAt`, `scope` and `createdAt`, and an `accessTokenExpiry()` helper.

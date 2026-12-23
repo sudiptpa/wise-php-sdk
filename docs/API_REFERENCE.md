@@ -127,6 +127,7 @@ Supported filters in `ListActivitiesRequest`:
 
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
+| `comparison()->get()` | `GET` | `/v4/comparisons` | token/oauth2 | `CompareProvidersRequest` | `ProviderComparison` |
 | `rate()->list()` | `GET` | `/v1/rates` | token/oauth2 | optional `ListRatesRequest` query | `RateCollection` |
 
 ## Balance Statement

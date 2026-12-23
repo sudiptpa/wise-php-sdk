@@ -1,0 +1,117 @@
+{
+    "amount": 1000,
+    "amountType": "SEND",
+    "providerCountry": null,
+    "providerTypes": [
+        "bank",
+        "moneyTransferProvider"
+    ],
+    "providers": [
+        {
+            "quotes": [
+                {
+                    "dateCollected": "2026-12-23T08:17:33Z",
+                    "deliveryEstimation": {
+                        "duration": {
+                            "min": "PT1S",
+                            "max": "PT1S"
+                        },
+                        "providerGivesEstimate": true
+                    },
+                    "fee": 3.88,
+                    "isConsideredMidMarketRate": true,
+                    "markup": 0,
+                    "rate": 1.19477,
+                    "receivedAmount": 1190.13,
+                    "sendAmount": null,
+                    "sourceCountry": null,
+                    "targetCountry": null
+                }
+            ],
+            "alias": "monzo",
+            "id": 44,
+            "logos": {
+                "normal": {
+                    "svgUrl": "https://example.test/logo.svg",
+                    "pngUrl": "https://example.test/logo.png"
+                },
+                "altText": "Monzo"
+            },
+            "name": "Monzo",
+            "partner": true,
+            "type": "bank"
+        },
+        {
+            "quotes": [
+                {
+                    "dateCollected": "2026-12-23T08:17:33Z",
+                    "deliveryEstimation": {
+                        "duration": {
+                            "min": "PT1S",
+                            "max": "PT1S"
+                        },
+                        "providerGivesEstimate": true
+                    },
+                    "fee": 3.88,
+                    "isConsideredMidMarketRate": true,
+                    "markup": 0,
+                    "rate": 1.19477,
+                    "receivedAmount": 1190.13,
+                    "sendAmount": null,
+                    "sourceCountry": null,
+                    "targetCountry": null
+                }
+            ],
+            "alias": "pockit",
+            "id": 120,
+            "logos": {
+                "normal": {
+                    "svgUrl": "https://example.test/logo.svg",
+                    "pngUrl": "https://example.test/logo.png"
+                },
+                "altText": "Pockit"
+            },
+            "name": "Pockit",
+            "partner": true,
+            "type": "bank"
+        },
+        {
+            "quotes": [
+                {
+                    "dateCollected": "2026-12-23T08:17:33Z",
+                    "deliveryEstimation": {
+                        "duration": {
+                            "min": "PT1S",
+                            "max": "PT1S"
+                        },
+                        "providerGivesEstimate": true
+                    },
+                    "fee": 3.88,
+                    "isConsideredMidMarketRate": true,
+                    "markup": 0,
+                    "rate": 1.19493,
+                    "receivedAmount": 1190.29,
+                    "sendAmount": null,
+                    "sourceCountry": null,
+                    "targetCountry": null
+                }
+            ],
+            "alias": "wise",
+            "id": 39,
+            "logos": {
+                "normal": {
+                    "svgUrl": "https://example.test/logo.svg",
+                    "pngUrl": "https://example.test/logo.png"
+                },
+                "altText": "Wise"
+            },
+            "name": "Wise",
+            "partner": false,
+            "type": "moneyTransferProvider"
+        }
+    ],
+    "sourceCountry": null,
+    "sourceCurrency": "GBP",
+    "targetCountry": null,
+    "targetCurrency": "EUR"
+}

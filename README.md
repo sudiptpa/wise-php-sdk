@@ -59,6 +59,7 @@ $balances = $wise->balance()->list((int) $firstProfileId);
 - `$wise->activity()`
 - `$wise->balance()`
 - `$wise->rate()`
+- `$wise->comparison()`
 - `$wise->balanceStatement()`
 - `$wise->bankAccountDetails()`
 - `$wise->user()`
