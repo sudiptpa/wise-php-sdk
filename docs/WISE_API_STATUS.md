@@ -20,7 +20,9 @@ Status legend:
 | Quote | `GET /v3/profiles/{profileId}/quotes/{quoteId}` | Implemented | get |
 | Quote | `PATCH /v3/profiles/{profileId}/quotes/{quoteId}` | Implemented | update |
 | Recipient Account | `POST /v1/accounts` | Implemented | create |
-| Recipient Account | `GET /v1/accounts` | Implemented | list |
+| Recipient Account | `GET /v1/accounts` | Implemented | list, optional currency filter |
+| Recipient Account | `GET /v2/accounts` | Implemented | paged search with filters, leaves out the profile's own balance accounts |
+| Recipient Account | `DELETE /v1/accounts/{accountId}` | Implemented | deactivate |
 | Recipient Account | `GET /v1/accounts/{accountId}` | Implemented | get |
 | Recipient Account | `GET /v1/quotes/{quoteId}/account-requirements` | Implemented | fields needed for a route |
 | Recipient Account | `POST /v1/quotes/{quoteId}/account-requirements` | Implemented | refresh fields from values entered so far |

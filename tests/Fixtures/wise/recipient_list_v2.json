@@ -1,0 +1,54 @@
+{
+    "content": [
+        {
+            "id": 705141437,
+            "creatorId": 1001,
+            "profileId": 2002,
+            "name": {
+                "fullName": "Test Recipient",
+                "givenName": "Test",
+                "familyName": "Recipient"
+            },
+            "currency": "EUR",
+            "country": "DE",
+            "type": "Iban",
+            "legalEntityType": "PERSON",
+            "active": true,
+            "details": {
+                "iban": "DE89370400440532013000",
+                "bic": null
+            },
+            "accountSummary": "DE89370400440532013000",
+            "longAccountSummary": "IBAN DE89370400440532013000",
+            "isInternal": false,
+            "hiddenFromCustomer": false,
+            "ownedByCustomer": false
+        },
+        {
+            "id": 705141436,
+            "creatorId": 1001,
+            "profileId": 2002,
+            "name": {
+                "fullName": "Test Recipient",
+                "givenName": "Test",
+                "familyName": "Recipient"
+            },
+            "currency": "EUR",
+            "country": "DE",
+            "type": "Iban",
+            "legalEntityType": "PERSON",
+            "active": true,
+            "details": {
+                "iban": "DE89370400440532013000",
+                "bic": null
+            },
+            "accountSummary": "DE89370400440532013000",
+            "longAccountSummary": "IBAN DE89370400440532013000",
+            "isInternal": false,
+            "hiddenFromCustomer": false,
+            "ownedByCustomer": false
+        }
+    ],
+    "seekPositionForNext": 705141436,
+    "size": 2
+}

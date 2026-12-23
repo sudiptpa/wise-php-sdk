@@ -21,7 +21,9 @@ Auth labels in this file:
 | SDK Method | HTTP | Path | Auth | Request | Response |
 |---|---|---|---|---|---|
 | `recipientAccount()->create()` | `POST` | `/v1/accounts` | token/oauth2 | `CreateRecipientAccountRequest` | `RecipientAccount` |
-| `recipientAccount()->list()` | `GET` | `/v1/accounts` | token/oauth2 | optional `profile` query | `RecipientAccountCollection` |
+| `recipientAccount()->list()` | `GET` | `/v1/accounts` | token/oauth2 | optional `profile` and `currency` | `RecipientAccountCollection` |
+| `recipientAccount()->search()` | `GET` | `/v2/accounts` | token/oauth2 | optional `profileId`, `currency`, `types`, `ownedByCustomer`, `size`, `seekPosition` | `RecipientListPage` |
+| `recipientAccount()->deactivate()` | `DELETE` | `/v1/accounts/{accountId}` | token/oauth2 | - | `void` |
 | `recipientAccount()->get()` | `GET` | `/v1/accounts/{accountId}` | token/oauth2 | - | `RecipientAccount` |
 | `recipientAccount()->requirements()` | `GET` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | optional `originatorLegalEntityType`, `addressRequired` | `AccountRequirementCollection` |
 | `recipientAccount()->refreshRequirements()` | `POST` | `/v1/quotes/{quoteId}/account-requirements` | token/oauth2 | `RefreshAccountRequirementsRequest` | `AccountRequirementCollection` |
