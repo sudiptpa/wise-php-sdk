@@ -21,6 +21,9 @@ All notable changes to this project will be documented in this file.
 - `bankAccountDetails()->get()` returns one set of account details by id. Wise supports GB, US and BE for this call.
 - `ext-openssl` is now a required extension.
 
+### Changed
+- `RecipientAccount::$confirmationOutcome` is replaced by `RecipientAccount::$confirmations`, a `ConfirmationResult` that matches the `confirmations` object Wise returns. The old property read a key Wise never sends, so it was always null. `ConfirmationOutcome` is removed.
+
 ### Fixed
 - `POST /oauth/token` sends the client id and secret as HTTP Basic auth, as Wise requires. The secret is no longer in the form body, and each grant sends only its documented fields.
 - OAuth errors use `error_description` as the exception message.
