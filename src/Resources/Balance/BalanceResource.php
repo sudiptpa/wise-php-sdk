@@ -15,18 +15,31 @@ use Sujip\Wise\Resources\Balance\Requests\AddExcessMoneyAccountRequest;
 use Sujip\Wise\Resources\Balance\Requests\CreateBalanceMovementRequest;
 use Sujip\Wise\Resources\Balance\Requests\CreateBalanceRequest;
 use Sujip\Wise\Resources\Resource;
+use Sujip\Wise\Support\Uuid;
 
 final class BalanceResource extends Resource
 {
-    public function create(int $profileId, CreateBalanceRequest $request): Balance
+    /**
+     * @param  string|null  $idempotenceKey  a UUID that Wise uses to spot a retried request. A new one is generated when it is left out. Pass the same value again when you retry a failed call.
+     */
+    public function create(int $profileId, CreateBalanceRequest $request, ?string $idempotenceKey = null): Balance
     {
-        $payload = $this->client->request('POST', "/v4/profiles/{$profileId}/balances", body: $request->toArray());
+        $payload = $this->client->request(
+            'POST',
+            "/v4/profiles/{$profileId}/balances",
+            body: $request->toArray(),
+            headers: ['X-idempotence-uuid' => $this->idempotenceKey($idempotenceKey)],
+        );
 
         return Balance::fromArray($payload);
     }
 
+    /**
+     * @param  string|null  $types  comma separated balance types, `STANDARD` and `SAVINGS`. Wise requires this, so `STANDARD` is used when it is left out.
+     */
     public function list(int $profileId, ?string $types = null): BalanceCollection
     {
+        $types = $types === null || trim($types) === '' ? 'STANDARD' : trim($types);
         $payload = $this->client->request('GET', "/v4/profiles/{$profileId}/balances", query: ['types' => $types]);
         $items = [];
         foreach ($payload as $item) {
@@ -52,9 +65,17 @@ final class BalanceResource extends Resource
         return Balance::fromArray($payload);
     }
 
-    public function move(int $profileId, CreateBalanceMovementRequest $request): BalanceMovement
+    /**
+     * @param  string|null  $idempotenceKey  a UUID that Wise uses to spot a retried request. A new one is generated when it is left out. Pass the same value again when you retry a failed call.
+     */
+    public function move(int $profileId, CreateBalanceMovementRequest $request, ?string $idempotenceKey = null): BalanceMovement
     {
-        $payload = $this->client->request('POST', "/v2/profiles/{$profileId}/balance-movements", body: $request->toArray());
+        $payload = $this->client->request(
+            'POST',
+            "/v2/profiles/{$profileId}/balance-movements",
+            body: $request->toArray(),
+            headers: ['X-idempotence-uuid' => $this->idempotenceKey($idempotenceKey)],
+        );
 
         return BalanceMovement::fromArray($payload);
     }
@@ -103,5 +124,18 @@ final class BalanceResource extends Resource
         }
 
         return strtoupper($currency);
+    }
+
+    private function idempotenceKey(?string $key): string
+    {
+        if ($key === null) {
+            return Uuid::v4();
+        }
+
+        if (! Uuid::isValid($key)) {
+            throw new ValidationException('idempotenceKey must be a UUID.');
+        }
+
+        return $key;
     }
 }

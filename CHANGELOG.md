@@ -26,6 +26,8 @@ All notable changes to this project will be documented in this file.
 - `RecipientAccount::$confirmationOutcome` is replaced by `RecipientAccount::$confirmations`, a `ConfirmationResult` that matches the `confirmations` object Wise returns. The old property read a key Wise never sends, so it was always null. `ConfirmationOutcome` is removed.
 
 ### Fixed
+- `balance()->create()` and `balance()->move()` send the `X-idempotence-uuid` header Wise requires, and take an optional `$idempotenceKey` for safe retries. Both calls failed with a 400 before.
+- `balance()->list()` asks for `STANDARD` balances when no type is given, because Wise requires the `types` query.
 - `POST /oauth/token` sends the client id and secret as HTTP Basic auth, as Wise requires. The secret is no longer in the form body, and each grant sends only its documented fields.
 - OAuth errors use `error_description` as the exception message.
 - `quote()->get()` and `quote()->update()` accept UUID quote ids.
