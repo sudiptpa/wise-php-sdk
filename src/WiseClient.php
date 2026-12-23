@@ -248,7 +248,7 @@ final readonly class WiseClient
         }
 
         $payload = Json::decodeObjectSafe((string) $response->getBody());
-        $message = (string) ($payload['message'] ?? $payload['error'] ?? 'Wise API request failed');
+        $message = (string) ($payload['message'] ?? $payload['error_description'] ?? $payload['error'] ?? 'Wise API request failed');
         $requestId = $response->getHeaderLine('x-request-id') ?: null;
         $correlationId = $response->getHeaderLine('x-correlation-id') ?: null;
 
