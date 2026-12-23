@@ -56,6 +56,24 @@ final class QuoteResourceTest extends TestCase
         self::assertStringContainsString('targetAmount', (string) $transport->lastRequest()->getBody());
     }
 
+    public function test_updates_quote_with_recipient_and_pay_out(): void
+    {
+        $fixture = json_decode((string) file_get_contents(__DIR__.'/../../../Fixtures/wise/quote.json'), true);
+        $fixture['targetAccount'] = 705142594;
+        $fixture['payOut'] = 'BANK_TRANSFER';
+        $transport = new FakeTransport([Psr7Factory::response(200, (string) json_encode($fixture))]);
+        $client = TestClientFactory::make($transport);
+
+        $quote = $client->quote()->update(123, 101, new UpdateQuoteRequest(targetAccount: 705142594, payOut: 'BANK_TRANSFER'));
+
+        self::assertSame(
+            ['targetAccount' => 705142594, 'payOut' => 'BANK_TRANSFER'],
+            json_decode((string) $transport->lastRequest()->getBody(), true),
+        );
+        self::assertSame(705142594, $quote->targetAccount);
+        self::assertSame('BANK_TRANSFER', $quote->payOut);
+    }
+
     public function test_gets_and_updates_quote_with_uuid_id(): void
     {
         $fixture = file_get_contents(__DIR__.'/../../../Fixtures/wise/quote.json');

@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- `UpdateQuoteRequest` takes `targetAccount` and `payOut`, so a quote can be updated with the recipient before the transfer is created. `Quote` exposes `targetAccount` and `payOut`.
 - `CreateRecipientAccountRequest` takes `ownedByCustomer`.
 - `CreateAuthenticatedQuoteRequest` takes `targetAccount`, `payOut`, `preferredPayIn` and `paymentMetadata`.
 - `GetBalanceStatementRequest` takes `statementLocale`.
