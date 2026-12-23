@@ -83,6 +83,7 @@ These resources are available in Wise's current API reference, but are intention
 | Resource | Status | Reason |
 |---|---|---|
 | Recipient confirmation acceptance (`PATCH /accounts/{accountId}/confirmations`) | Planned | the sandbox never creates a confirmation, so it cannot be tested yet |
+| List transfer payments (`GET /transfers/{transferId}/payments`) | Planned | personal tokens cannot fund transfers outside US, CA, AU, NZ, SG and MY (SCA applies), so a populated response cannot be tested yet |
 | 3D Secure Authentication | Planned | not in current payment-core SDK scope |
 | Additional Customer Verification | Planned | not in current payment-core SDK scope |
 | Batch Group | Planned | not in current payment-core SDK scope |
