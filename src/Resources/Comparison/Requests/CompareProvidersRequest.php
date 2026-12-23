@@ -33,6 +33,11 @@ final readonly class CompareProvidersRequest
         public ?array $providers = null,
         public ?bool $excludePartners = null,
         public ?bool $includeWise = null,
+        public ?string $payInMethod = null,
+        public ?float $midMarketRate = null,
+        public ?float $wiseFee = null,
+        public ?string $wiseEstimatedDelivery = null,
+        public ?string $wiseQuoteCreatedTime = null,
     ) {
         $this->sourceCurrency = self::code($sourceCurrency, 'sourceCurrency', 3);
         $this->targetCurrency = self::code($targetCurrency, 'targetCurrency', 3);
@@ -106,6 +111,11 @@ final readonly class CompareProvidersRequest
             'providers' => $this->providers === null ? null : implode(',', $this->providers),
             'excludePartners' => $this->excludePartners === null ? null : ($this->excludePartners ? 'true' : 'false'),
             'includeWise' => $this->includeWise === null ? null : ($this->includeWise ? 'true' : 'false'),
+            'payInMethod' => $this->payInMethod,
+            'midMarketRate' => $this->midMarketRate,
+            'wiseFee' => $this->wiseFee,
+            'wiseEstimatedDelivery' => $this->wiseEstimatedDelivery,
+            'wiseQuoteCreatedTime' => $this->wiseQuoteCreatedTime,
         ];
     }
 
@@ -114,7 +124,7 @@ final readonly class CompareProvidersRequest
      */
     private static function make(string $sourceCurrency, string $targetCurrency, ?float $send, ?float $get, array $options): self
     {
-        $allowed = ['sourceCountry', 'targetCountry', 'providerCountry', 'filter', 'numberOfProviders', 'providerTypes', 'providers', 'excludePartners', 'includeWise'];
+        $allowed = ['sourceCountry', 'targetCountry', 'providerCountry', 'filter', 'numberOfProviders', 'providerTypes', 'providers', 'excludePartners', 'includeWise', 'payInMethod', 'midMarketRate', 'wiseFee', 'wiseEstimatedDelivery', 'wiseQuoteCreatedTime'];
         $unknown = array_diff(array_keys($options), $allowed);
         if ($unknown !== []) {
             throw new ValidationException('Unknown option: '.implode(', ', $unknown).'.');
